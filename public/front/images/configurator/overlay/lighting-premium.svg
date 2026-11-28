@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Premium Lighting: LED strip + spots combo -->
+  <!-- LED strip -->
+  <line x1="88" y1="105" x2="312" y2="105" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  <line x1="88" y1="105" x2="312" y2="105" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" opacity="0.12"/>
+  <!-- Spots -->
+  <circle cx="120" cy="103" r="3.5" fill="#fbbf24" opacity="0.9"/>
+  <circle cx="120" cy="103" r="8" fill="#fbbf24" opacity="0.08"/>
+  <circle cx="200" cy="103" r="3.5" fill="#fbbf24" opacity="0.9"/>
+  <circle cx="200" cy="103" r="8" fill="#fbbf24" opacity="0.08"/>
+  <circle cx="280" cy="103" r="3.5" fill="#fbbf24" opacity="0.9"/>
+  <circle cx="280" cy="103" r="8" fill="#fbbf24" opacity="0.08"/>
+</svg>

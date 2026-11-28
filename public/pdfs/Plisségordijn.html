@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Plisségordijn Bestelformulier</title>
+        <style>
+            :root {
+                --primary-blue: #1a3b5d;
+                --accent-orange: #d18e4a;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                color: #333;
+                margin: 0;
+                padding: 20px;
+                background-color: #f4f4f4;
+            }
+
+            .container {
+                background-color: white;
+                width: 1000px;
+                margin: 0 auto;
+                padding: 40px;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 30px;
+                border-bottom: 2px solid var(--primary-blue);
+                padding-bottom: 10px;
+            }
+
+            header h1 {
+                color: var(--primary-blue);
+                font-size: 38px;
+                margin: 0;
+            }
+
+            .logo-placeholder {
+                width: 150px;
+                text-align: right;
+            }
+            .logo-placeholder img {
+                max-width: 100%;
+                height: 60px;
+            }
+            .columns-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 30px;
+            }
+
+            .section-title {
+                font-weight: bold;
+                font-size: 15px;
+                margin-bottom: 12px;
+                color: #000;
+            }
+
+            .section-title span {
+                color: var(--accent-orange);
+                margin-right: 5px;
+            }
+
+            .input-group {
+                margin-bottom: 20px;
+            }
+
+            .dim-label {
+                font-size: 12px;
+                margin-bottom: 4px;
+                display: block;
+            }
+
+            .dim-input {
+                border: 1px solid var(--accent-orange);
+                width: 90%;
+                height: 25px;
+                margin-bottom: 10px;
+                outline: none;
+                padding: 0 5px;
+            }
+
+            label {
+                display: flex;
+                align-items: center;
+                margin-bottom: 8px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+
+            input[type="checkbox"] {
+                appearance: none;
+                width: 20px;
+                height: 20px;
+                border: 1px solid var(--accent-orange);
+                margin-right: 10px;
+                display: inline-block;
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            input[type="checkbox"]:checked::after {
+                content: "✔";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: var(--accent-orange);
+                font-size: 14px;
+            }
+
+            .color-box {
+                width: 18px;
+                height: 18px;
+                display: inline-block;
+                margin-right: 8px;
+                border: 1px solid #333;
+            }
+
+            .anthracite {
+                background-color: #37393c;
+            }
+            .creme {
+                background-color: #f1ede1;
+            }
+            .black {
+                background-color: #000;
+            }
+            .gray-drempel {
+                background-color: #a7a9ac;
+            }
+            .black-drempel {
+                background-color: #231f20;
+            }
+
+            /* مساحة الكتابة للقسم رقم 5 و 7 */
+            .writeable-box {
+                width: 95%;
+                border: 1px solid var(--primary-blue);
+                height: 80px;
+                margin-top: 5px;
+                padding: 10px;
+                font-family: inherit;
+                font-size: 14px;
+                resize: none;
+                outline: none;
+            }
+
+            .arrow {
+                font-size: 18px;
+                margin: 0 8px;
+                font-weight: bold;
+            }
+
+            .extra-full-width {
+                margin-top: 30px;
+                text-align: center;
+            }
+
+            .extra-textarea {
+                width: 100%;
+                height: 100px;
+                border: 1px solid var(--primary-blue);
+                margin-top: 10px;
+                padding: 10px;
+                resize: none;
+            }
+
+            footer {
+                margin-top: 40px;
+                text-align: center;
+                font-size: 12px;
+                color: var(--primary-blue);
+                font-weight: bold;
+                line-height: 1.6;
+            }
+
+            .orange-text {
+                color: var(--accent-orange);
+            }
+
+            .ral-code {
+                font-size: 11px;
+                color: #666;
+                margin-left: auto;
+                min-width: 60px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Plisségordijn</h1>
+                <div class="logo-placeholder">
+                    <!-- ضع شعارك هنا -->
+                    <img
+                        src="logo.png"
+                        alt="AZ Aluminium"
+                        onerror="this.style.display = 'none'"
+                    />
+                </div>
+            </header>
+
+            <div class="columns-grid">
+                <!-- الأعمدة الثلاثة متشابهة كما في التصميم -->
+
+                <!-- Column 1 -->
+                <div class="column">
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>1.</span>Afmetingen:
+                        </div>
+                        <span class="dim-label">Breedte:</span>
+                        <input type="text" class="dim-input" />
+                        <span class="dim-label">Lengte:</span>
+                        <input type="text" class="dim-input" />
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>2.</span>Openingsrichting:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&rarr;</span> Horizontaal</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&darr;</span> Verticaal</label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>3.</span>Kleur van het Profiel
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box anthracite"></span> Antraciet
+                            <span class="ral-code">RAL 7016</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box creme"></span> Creme
+                            <span class="ral-code">RAL 9001</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black"></span> Zwart
+                            <span class="ral-code">RAL 9005</span></label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>4.</span>Profiel breedte:
+                        </div>
+                        <label><input type="checkbox" /> Normaal</label>
+                        <label><input type="checkbox" /> Smal</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>5.</span>Kleur van het gordijn:
+                        </div>
+                        <textarea
+                            class="writeable-box"
+                            placeholder="Schrijf hier..."
+                        ></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>6.</span>Verduistering:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box gray-drempel"></span> Hoge
+                            drempel</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black-drempel"></span> Lage
+                            drempel</label
+                        >
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="column">
+                    <!-- تكرار المحتوى للعمود الثاني -->
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>1.</span>Afmetingen:
+                        </div>
+                        <span class="dim-label">Breedte:</span
+                        ><input type="text" class="dim-input" />
+                        <span class="dim-label">Lengte:</span
+                        ><input type="text" class="dim-input" />
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>2.</span>Openingsrichting:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&rarr;</span> Horizontaal</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&darr;</span> Verticaal</label
+                        >
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>3.</span>Kleur van het Profiel
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box anthracite"></span> Antraciet
+                            <span class="ral-code">RAL 7016</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box creme"></span> Creme
+                            <span class="ral-code">RAL 9001</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black"></span> Zwart
+                            <span class="ral-code">RAL 9005</span></label
+                        >
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>4.</span>Profiel breedte:
+                        </div>
+                        <label><input type="checkbox" /> Normaal</label
+                        ><label><input type="checkbox" /> Smal</label>
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>5.</span>Kleur van het gordijn:
+                        </div>
+                        <textarea
+                            class="writeable-box"
+                            placeholder="Schrijf hier..."
+                        ></textarea>
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>6.</span>Verduistering:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box gray-drempel"></span> Hoge
+                            drempel</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black-drempel"></span> Lage
+                            drempel</label
+                        >
+                    </div>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="column">
+                    <!-- تكرار المحتوى للعمود الثالث -->
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>1.</span>Afmetingen:
+                        </div>
+                        <span class="dim-label">Breedte:</span
+                        ><input type="text" class="dim-input" />
+                        <span class="dim-label">Lengte:</span
+                        ><input type="text" class="dim-input" />
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>2.</span>Openingsrichting:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&rarr;</span> Horizontaal</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&darr;</span> Verticaal</label
+                        >
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>3.</span>Kleur van het Profiel
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box anthracite"></span> Antraciet
+                            <span class="ral-code">RAL 7016</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box creme"></span> Creme
+                            <span class="ral-code">RAL 9001</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black"></span> Zwart
+                            <span class="ral-code">RAL 9005</span></label
+                        >
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>4.</span>Profiel breedte:
+                        </div>
+                        <label><input type="checkbox" /> Normaal</label
+                        ><label><input type="checkbox" /> Smal</label>
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>5.</span>Kleur van het gordijn:
+                        </div>
+                        <textarea
+                            class="writeable-box"
+                            placeholder="Schrijf hier..."
+                        ></textarea>
+                    </div>
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>6.</span>Verduistering:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box gray-drempel"></span> Hoge
+                            drempel</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black-drempel"></span> Lage
+                            drempel</label
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="extra-full-width">
+                <div class="section-title"><span>7.</span>Extra's:</div>
+                <textarea
+                    class="extra-textarea"
+                    placeholder="Vul hier eventuele extra opmerkingen in..."
+                ></textarea>
+            </div>
+
+            <footer>
+                WEB: AZALUMINIUM.COM || MAIL: INFO@AZALUMINIUM.COM || WHATSAPP:
+                +31642035804<br />
+                BTW: NL005077604B83 || KVK: 94342814 || IBAN: NL52 INGB 58 3142
+                0107<br />
+                <span class="orange-text"
+                    >Lupinestraat 3 9, 6841GB Arnhem, Nederland</span
+                >
+            </footer>
+        </div>
+    </body>
+</html>

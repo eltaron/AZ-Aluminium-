@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Front Retractable/Folding -->
+  <path d="M93 102 L307 102 L307 240 L93 240 Z" fill="rgba(180,210,240,0.12)" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Fold panels (accordion style) -->
+  <path d="M93 102 L146 102 L146 240 L93 240 Z" fill="rgba(200,225,250,0.1)" stroke="rgba(148,163,184,0.4)" stroke-width="0.5"/>
+  <path d="M146 102 L200 102 L200 240 L146 240 Z" fill="rgba(180,210,240,0.08)" stroke="rgba(148,163,184,0.4)" stroke-width="0.5"/>
+  <path d="M200 102 L253 102 L253 240 L200 240 Z" fill="rgba(200,225,250,0.1)" stroke="rgba(148,163,184,0.4)" stroke-width="0.5"/>
+  <path d="M253 102 L307 102 L307 240 L253 240 Z" fill="rgba(180,210,240,0.06)" stroke="rgba(148,163,184,0.4)" stroke-width="0.5"/>
+  <!-- Hinge dots -->
+  <circle cx="146" cy="170" r="2" fill="#94a3b8"/>
+  <circle cx="200" cy="170" r="2" fill="#94a3b8"/>
+  <circle cx="253" cy="170" r="2" fill="#94a3b8"/>
+</svg>

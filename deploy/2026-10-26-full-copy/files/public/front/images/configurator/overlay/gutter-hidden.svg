@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Hidden Gutter overlay (clean top line, no visible gutter) -->
+  <path d="M48 82 L200 53 L352 82" stroke="#475569" stroke-width="3" fill="none"/>
+  <rect x="46" y="82" width="308" height="4" rx="1" fill="#334155" opacity="0.3"/>
+</svg>

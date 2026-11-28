@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Zip-perde Fiyat Teklifi Talebi</title>
+        <style>
+            :root {
+                --primary-blue: #1a3b5d;
+                --accent-orange: #d18e4a;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                color: #333;
+                margin: 0;
+                padding: 20px;
+                background-color: #f4f4f4;
+            }
+
+            .container {
+                background-color: white;
+                width: 1000px;
+                margin: 0 auto;
+                padding: 40px;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 20px;
+                border-bottom: 2px solid var(--primary-blue);
+                padding-bottom: 10px;
+            }
+
+            .header-titles h1 {
+                color: var(--primary-blue);
+                font-size: 36px;
+                margin: 0;
+            }
+
+            .header-titles h2 {
+                color: var(--primary-blue);
+                font-size: 24px;
+                margin: 0;
+                font-weight: normal;
+            }
+
+            .logo-placeholder {
+                width: 120px;
+                text-align: right;
+            }
+            .logo-placeholder img {
+                max-width: 100%;
+                height: 60px;
+            }
+            .main-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 50px;
+            }
+
+            .section-title {
+                font-weight: bold;
+                font-size: 15px;
+                margin: 15px 0 10px 0;
+                color: #000;
+            }
+
+            .section-title span {
+                color: var(--accent-orange);
+                margin-right: 5px;
+            }
+
+            .orange-input-group {
+                margin-bottom: 15px;
+            }
+
+            .orange-input {
+                border: 1px solid var(--accent-orange);
+                width: 100%;
+                height: 28px;
+                outline: none;
+                padding: 0 5px;
+                box-sizing: border-box;
+                margin-top: 5px;
+            }
+
+            .checkbox-list {
+                margin-bottom: 15px;
+            }
+
+            label.checkbox-label {
+                display: flex;
+                align-items: center;
+                font-size: 14px;
+                cursor: pointer;
+                margin-bottom: 6px;
+                font-weight: normal;
+            }
+
+            input[type="checkbox"] {
+                appearance: none;
+                width: 18px;
+                height: 18px;
+                border: 1px solid var(--primary-blue);
+                margin-right: 10px;
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            input[type="checkbox"]:checked::after {
+                content: "✔";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: var(--accent-orange);
+                font-size: 14px;
+            }
+
+            .inline-checkboxes {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 15px;
+            }
+
+            .full-width-box {
+                width: 100%;
+                border: 1px solid var(--accent-orange);
+                height: 100px;
+                margin-top: 30px;
+                padding: 10px;
+                resize: none;
+                box-sizing: border-box;
+            }
+
+            footer {
+                margin-top: 30px;
+                text-align: center;
+                font-size: 12px;
+                color: var(--primary-blue);
+                font-weight: bold;
+                line-height: 1.5;
+            }
+
+            .orange-text {
+                color: var(--accent-orange);
+            }
+
+            .top-empty-box {
+                border: 1px solid var(--accent-orange);
+                height: 35px;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <div class="header-titles">
+                    <h1>Zip-perde</h1>
+                    <h2>Fiyat teklifi talebi</h2>
+                </div>
+                <div class="logo-placeholder">
+                    <img
+                        src="logo.png"
+                        alt="AZ Aluminium"
+                        onerror="this.style.display = 'none'"
+                    />
+                </div>
+            </header>
+
+            <div class="main-grid">
+                <!-- العمود الأول -->
+                <div class="column">
+                    <div class="top-empty-box"></div>
+
+                    <div class="section-title"><span>1.</span>Perde türü:</div>
+                    <div class="checkbox-list" style="padding-left: 20px">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Tavan perdes</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Yan perde</label
+                        >
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title">
+                            <span>2.</span>Genişlik:
+                        </div>
+                        <input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title">
+                            <span>3.</span>Yükseklik / derinlik:
+                        </div>
+                        <input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title"><span>4.</span>Adet :</div>
+                        <input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="section-title">
+                        <span>5.</span>Alüminyum rengi:
+                    </div>
+                    <div class="checkbox-list" style="padding-left: 20px">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Antrasit</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Krem</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Siyah</label
+                        >
+                        <input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="section-title"><span>6.</span>Kumaş türü:</div>
+                    <div class="inline-checkboxes">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Copaco</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Serge Ferrari</label
+                        >
+                    </div>
+
+                    <div class="section-title">
+                        <span>7.</span>Kumaş rengi :
+                    </div>
+                    <input type="text" class="orange-input" />
+
+                    <div class="section-title"><span>8.</span>Motor tipi :</div>
+                    <input type="text" class="orange-input" />
+
+                    <div class="section-title"><span>9.</span>Motor yönü:</div>
+                    <div class="inline-checkboxes">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Sağ</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Sol</label
+                        >
+                    </div>
+                </div>
+
+                <!-- العمود الثاني (تكرار للعمود الأول) -->
+                <div class="column">
+                    <div class="top-empty-box"></div>
+
+                    <div class="section-title"><span>1.</span>Perde türü:</div>
+                    <div class="checkbox-list" style="padding-left: 20px">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Tavan perdes</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Yan perde</label
+                        >
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title">
+                            <span>2.</span>Genişlik:
+                        </div>
+                        <input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title">
+                            <span>3.</span>Yükseklik / derinlik:
+                        </div>
+                        <input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title"><span>4.</span>Adet :</div>
+                        <input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="section-title">
+                        <span>5.</span>Alüminyum rengi:
+                    </div>
+                    <div class="checkbox-list" style="padding-left: 20px">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Antrasit</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Krem</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Siyah</label
+                        >
+                        <input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="section-title"><span>6.</span>Kumaş türü:</div>
+                    <div class="inline-checkboxes">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Copaco</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Serge Ferrari</label
+                        >
+                    </div>
+
+                    <div class="section-title">
+                        <span>7.</span>Kumaş rengi :
+                    </div>
+                    <input type="text" class="orange-input" />
+
+                    <div class="section-title"><span>8.</span>Motor tipi :</div>
+                    <input type="text" class="orange-input" />
+
+                    <div class="section-title"><span>9.</span>Motor yönü:</div>
+                    <div class="inline-checkboxes">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Sağ</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Sol</label
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- مساحة الملاحظات الكبيرة في الأسفل -->
+            <textarea
+                class="full-width-box"
+                placeholder="Notlar / Ekstra istekler..."
+            ></textarea>
+
+            <footer>
+                WEB: AZALUMINIUM.COM || MAIL: INFO@AZALUMINIUM.COM || WHATSAPP:
+                +31642035804<br />
+                BTW: NL005077604B83 || KVK: 94342814 || IBAN: NL52 INGB 58 3142
+                0107<br />
+                <span class="orange-text"
+                    >Lupinestraat 3 9, 6841GB Arnhem, Nederland</span
+                >
+            </footer>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Front Half Glass (top half glass, bottom half wall) -->
+  <path d="M93 102 L307 102 L307 170 L93 170 Z" fill="rgba(180,210,240,0.18)" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M93 170 L307 170 L307 240 L93 240 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="200" y1="102" x2="200" y2="170" stroke="rgba(148,163,184,0.3)" stroke-width="0.5"/>
+</svg>

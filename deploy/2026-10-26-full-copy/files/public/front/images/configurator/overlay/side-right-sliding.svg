@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Right Sliding Glass -->
+  <path d="M307 102 L337 82 L337 240 L307 240 Z" fill="rgba(180,210,240,0.15)" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M307 102 L322 92 L322 240 L307 240 Z" fill="rgba(200,225,250,0.12)" stroke="rgba(148,163,184,0.4)" stroke-width="0.5"/>
+  <path d="M322 92 L337 82 L337 240 L322 240 Z" fill="rgba(180,210,240,0.08)" stroke="rgba(148,163,184,0.4)" stroke-width="0.5"/>
+  <line x1="322" y1="82" x2="322" y2="240" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
+</svg>

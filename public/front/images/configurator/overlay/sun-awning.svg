@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Retractable Awning -->
+  <path d="M48 80 L200 50 L352 80" stroke="#475569" stroke-width="3" fill="none"/>
+  <path d="M48 80 L200 55 L352 80" fill="rgba(71,85,105,0.12)" stroke="none"/>
+  <!-- Fabric folds -->
+  <path d="M60 80 Q130 70 200 65 Q270 70 340 80" stroke="rgba(71,85,105,0.15)" stroke-width="0.5" fill="none"/>
+  <path d="M60 80 Q130 73 200 68 Q270 73 340 80" stroke="rgba(71,85,105,0.1)" stroke-width="0.5" fill="none"/>
+</svg>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل مقاسات الصور — لوحة تحكم AZ Aluminium</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.75;
+    padding: 0 0 60px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #134e4a, #0f766e);
+    color: #fff;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 26px; margin-bottom: 8px; }
+  .hero p { opacity: .9; font-size: 15px; }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  .section {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(15,23,42,.08);
+    margin-top: 24px;
+    padding: 24px;
+  }
+  .section h2 {
+    font-size: 19px;
+    color: #0f766e;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section h3 { font-size: 15px; margin: 16px 0 8px; color: #334155; }
+  .badge { display:inline-block; background:#ccfbf1; color:#0f766e; border-radius:999px; padding:2px 12px; font-size:12px; font-weight:bold; }
+  .warn {
+    background:#fef3c7; border:1px solid #f59e0b; color:#92400e;
+    border-radius:10px; padding:12px 14px; margin:12px 0; font-size:14px;
+  }
+  .info {
+    background:#ecfdf5; border:1px solid #10b981; color:#065f46;
+    border-radius:10px; padding:12px 14px; margin:12px 0; font-size:14px;
+  }
+  table { width:100%; border-collapse: collapse; margin:12px 0; font-size:14px; }
+  th, td { border:1px solid #e2e8f0; padding:10px 12px; text-align:right; vertical-align: top; }
+  th { background:#f8fafc; color:#475569; }
+  td code { white-space: nowrap; }
+  code, pre {
+    font-family: Consolas, "Courier New", monospace;
+    background:#0f172a; color:#e2e8f0;
+    border-radius:8px; direction:ltr; text-align:left;
+  }
+  code { padding:2px 6px; font-size:13px; }
+  pre { padding:14px 16px; overflow-x:auto; margin:12px 0; font-size:13px; line-height:1.6; }
+  .num { font-family: Consolas, monospace; background:#e2e8f0; color:#b45309; border-radius:6px; padding:0 8px; font-weight:bold; }
+  .ratios { display: flex; flex-wrap: wrap; gap: 22px; margin: 16px 0 4px; }
+  .ratio {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font-size: 12px; color: #64748b;
+  }
+  .ratio .box {
+    border-radius: 6px;
+    background: linear-gradient(135deg, #99f6e4, #2dd4bf);
+    box-shadow: 0 1px 3px rgba(15,23,42,.15);
+  }
+  .ratio .box.big { background: linear-gradient(135deg, #dbeafe, #60a5fa); }
+  .ratio .box.tall { background: linear-gradient(135deg, #fbcfe8, #f472b6); }
+  .footer { text-align:center; margin-top:28px; color:#64748b; font-size:13px; }
+  @media (max-width:600px){ .hero h1{font-size:20px;} .section{padding:16px;} }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>📐 دليل مقاسات الصور — لوحة تحكم AZ Aluminium</h1>
+  <p>المقاس الأمثل لكل صورة بتترفع في الأدمن، عشان الموقع يطلع أحسن وأسرع</p>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <h2>⚠️ قواعد عامة (اقرأها قبل الرفع)</h2>
+    <ol>
+      <li><strong>استخدم WebP أو JPG</strong> في الغالب — WebP أصغر حجمًا وأسرع تحميلًا. استخدم <strong>PNG</strong> فقط للصور اللي محتاجة شفافية (اللوجوه).</li>
+      <li><strong>الحد الأقصى للعرض 1920px</strong> — مفيش داعي لرفع صورة أضخم من كده؛ هتسحب الموقع بدون فايدة.</li>
+      <li><strong>كل صورة يفضل أقل من 2MB</strong> (الـ Hero حتى 8MB). لو الصورة أكبر، ضغطها قبل الرفع من:
+        <a href="https://squoosh.app" target="_blank" rel="noopener">squoosh.app</a> أو <a href="https://tinypng.com" target="_blank" rel="noopener">tinypng.com</a>.</li>
+      <li><strong>الصور بتتقص تلقائيًا (object-fit: cover)</strong> — يعني لو المقاس مخالف، الموقع هيعرضها مقصوصة من الجوانب. التزم بالمقاس الموصى به عشان تقصّش جزء مهم من الصورة.</li>
+      <li>اعمل الصور بأبعاد <strong>مضاعفات الأرقام الزوجية</strong> (مثل 1200×800 مش 1201×799) عشان تبان أوضح على شاشات الـ Retina.</li>
+      <li><strong>الفيديو</strong> (Hero) فضّل: MP4 بصوت صامت أو موسيقى، مدة 10–20 ثانية، وبعد الضغط قبل الرفع.</li>
+    </ol>
+    <div class="warn">ℹ️ المقاسات الموجودة أدناه بتطابق بالظبط أماكن العرض في الموقع — أي مقاس تاني "هيشتغل" لكن هيبقى مقصوص أو ثقيل.</div>
+  </div>
+
+  <div class="section">
+    <h2>⚖️ النِسَب المستخدمة</h2>
+    <div class="ratios">
+      <div class="ratio"><div class="box big" style="width:128px;height:72px;"></div>16:9 — عريضة (Hero، غلاف)</div>
+      <div class="ratio"><div class="box" style="width:112px;height:84px;"></div>4:3 — كلاسيكية</div>
+      <div class="ratio"><div class="box big" style="width:96px;height:64px;"></div>3:2 — تصوير عام</div>
+      <div class="ratio"><div class="box" style="width:80px;height:80px;"></div>1:1 — مربعة</div>
+      <div class="ratio"><div class="box tall" style="width:60px;height:90px;"></div>2:3 — رأسية</div>
+      <div class="ratio"><div class="box" style="width:96px;height:48px;"></div>2:1 — لوجو</div>
+      <div class="ratio"><div class="box" style="width:100px;height:53px;"></div>1.91:1 — مشاركة سوشيال</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🖼️ 1️⃣ Hero Slider (السلايدر العلوي في الرئيسية)</h2>
+    <table>
+      <tr><th>الحقل في الأدمن</th><th>المكان في الموقع</th><th>المقاس الموصى به</th><th>النسبة</th><th>الصيغة / الحد الأقصى</th></tr>
+      <tr>
+        <td>صورة الخلفية <code>hero_images</code></td>
+        <td>خلفية القسم الأول بأعلى الصفحة (كاملة العرض)</td>
+        <td><strong>1920 × 1080</strong></td><td>16:9</td>
+        <td>JPG / WebP — حتى <strong>8MB</strong></td>
+      </tr>
+      <tr>
+        <td>الفيديو <code>hero_videos</code></td>
+        <td>بديل متحرك للخلفية</td>
+        <td><strong>1920 × 1080</strong> (Full HD)</td><td>16:9</td>
+        <td>MP4 / WebM — حتى <strong>100MB</strong> — المدة 10–20 ثانية</td>
+      </tr>
+      <tr>
+        <td>بوستر الفيديو</td>
+        <td>الصورة اللي بتظهر قبل تشغيل الفيديو</td>
+        <td><strong>1920 × 1080</strong></td><td>16:9</td>
+        <td>JPG / WebP — حتى <strong>8MB</strong></td>
+      </tr>
+    </table>
+    <div class="info">ملاحظة: الصورة بتتحول تلقائيًا في الكود إلى 1920×1080. صوّر دائمًا بجودة عالية ثم اضغطها.</div>
+  </div>
+
+  <div class="section">
+    <h2>🏷️ 2️⃣ المنتجات (Products)</h2>
+    <table>
+      <tr><th>الحقل في الأدمن</th><th>المكان في الموقع</th><th>المقاس الموصى به</th><th>النسبة</th><th>الصيغة / الحد الأقصى</th></tr>
+      <tr>
+        <td>الصورة المصغرة <code>product_thumbnails</code></td>
+        <td>كروت المنتجات في الرئيسية وصفحة المنتجات</td>
+        <td><strong>800 × 800</strong></td><td>1:1</td>
+        <td>JPG / WebP — حتى <strong>2MB</strong></td>
+      </tr>
+      <tr>
+        <td>صور المعرض <code>product_images</code> <span class="badge">متعددة</span></td>
+        <td>معرض صورة المنتج في صفحة التفاصيل</td>
+        <td><strong>1200 × 900</strong> أو <strong>1000 × 1000</strong></td><td>4:3 أو 1:1</td>
+        <td>JPG / WebP — حتى <strong>2MB</strong> للصورة</td>
+      </tr>
+      <tr>
+        <td>صور قصص النجاح <code>success_stories</code></td>
+        <td>كروت "نجاحات النظام" في صفحة المنتج</td>
+        <td><strong>800 × 600</strong></td><td>4:3</td>
+        <td>JPG / WebP — حتى <strong>1.5MB</strong></td>
+      </tr>
+      <tr>
+        <td>البروشور <code>product_brochures</code></td>
+        <td>ملف PDF للتحميل في صفحة المنتج</td>
+        <td>صفحات أفقية A4</td><td>PDF</td>
+        <td>PDF فقط — حتى <strong>20MB</strong></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>🧰 3️⃣ الخدمات (Services)</h2>
+    <table>
+      <tr><th>الحقل في الأدمن</th><th>المكان في الموقع</th><th>المقاس الموصى به</th><th>النسبة</th><th>الصيغة / الحد الأقصى</th></tr>
+      <tr>
+        <td>صورة الخدمة <code>service_images</code></td>
+        <td>كروت/قسم الخدمات (حاليًا تُعرض أيقونات، الصورة احتياطية)</td>
+        <td><strong>800 × 600</strong></td><td>4:3</td>
+        <td>JPG / WebP — حتى <strong>1.5MB</strong></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>🏗️ 4️⃣ المشاريع (Projects)</h2>
+    <table>
+      <tr><th>الحقل في الأدمن</th><th>المكان في الموقع</th><th>المقاس الموصى به</th><th>النسبة</th><th>الصيغة / الحد الأقصى</th></tr>
+      <tr>
+        <td>الصورة الرئيسية (أول صورة)<code>project_photos</code></td>
+        <td>غلاف شبكة الرئيسية وصفحة تفاصيل المشروع</td>
+        <td><strong>1400 × 900</strong> أو <strong>1920 × 1080</strong></td><td>3:2 أو 16:9</td>
+        <td>JPG / WebP — حتى <strong>2MB</strong></td>
+      </tr>
+      <tr>
+        <td>صور المشروع <code>project_photos</code> <span class="badge">متعددة</span></td>
+        <td>بطاقات مشاريع الصفحة</td>
+        <td><strong>1200 × 800</strong></td><td>3:2</td>
+        <td>JPG / WebP — حتى <strong>2MB</strong> للصورة</td>
+      </tr>
+      <tr>
+        <td>مستندات المشروع <code>project_documents</code></td>
+        <td>مرفقات PDF (كشوفات، رسومات...)</td>
+        <td>أي مقاس</td><td>PDF</td>
+        <td>PDF / DOC — حتى <strong>20MB</strong></td>
+      </tr>
+    </table>
+    <div class="warn">💡 أول صورة اتحطها هي "صورة الغلاف". اللي هيظهر "طويل" في شبكة المشاريع بيتعمل من أي صورة رأسية 800×1200.</div>
+  </div>
+
+  <div class="section">
+    <h2>🖼️ 5️⃣ معرض الصور (Gallery)</h2>
+    <table>
+      <tr><th>الحقل في الأدمن</th><th>المكان في الموقع</th><th>المقاس الموصى به</th><th>النسبة</th><th>الصيغة / الحد الأقصى</th></tr>
+      <tr>
+        <td>صور المعرض <code>gallery_images</code> <span class="badge">متعددة</span></td>
+        <td>صفحة المعرض + معرض صفحة المنتج/المشروع</td>
+        <td><strong>1200 × 800</strong> أو <strong>800 × 1200</strong> (رأسية)</td><td>3:2 أو 2:3</td>
+        <td>JPG / WebP — حتى <strong>2MB</strong> للصورة</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>👥 6️⃣ فريق العمل (Team Members)</h2>
+    <table>
+      <tr><th>الحقل في الأدمن</th><th>المكان في الموقع</th><th>المقاس الموصى به</th><th>النسبة</th><th>الصيغة / الحد الأقصى</th></tr>
+      <tr>
+        <td>الصورة الشخصية <code>profile_photos</code></td>
+        <td>قسم "من نحن" / كروت الفريق</td>
+        <td><strong>500 × 500</strong></td><td>1:1</td>
+        <td>JPG / PNG — حتى <strong>1.5MB</strong></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>💬 7️⃣ آراء العملاء (Testimonials)</h2>
+    <table>
+      <tr><th>الحقل في الأدمن</th><th>المكان في الموقع</th><th>المقاس الموصى به</th><th>النسبة</th><th>الصيغة / الحد الأقصى</th></tr>
+      <tr>
+        <td>شعار الشركة <code>company_logos</code></td>
+        <td>شعار العميل بجانب رأيه</td>
+        <td><strong>400 × 200</strong></td><td>2:1</td>
+        <td>PNG (شفاف) — حتى <strong>500KB</strong></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>🧩 8️⃣ أنظمة الألومنيوم (System Types — حاسبة العروض)</h2>
+    <table>
+      <tr><th>الحقل في الأدمن</th><th>المكان في الموقع</th><th>المقاس الموصى به</th><th>النسبة</th><th>الصيغة / الحد الأقصى</th></tr>
+      <tr>
+        <td>صورة النظام <code>image</code></td>
+        <td>قائمة الأنظمة + معاينة في حاسبة العروض السريعة</td>
+        <td><strong>600 × 450</strong></td><td>4:3</td>
+        <td>JPG / WebP — حتى <strong>2MB</strong></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>🗂️ 9️⃣ ملفات ثابتة (public/front/images) — للرجوع إليها فقط</h2>
+    <p>الملفات دي مش بتترفع من اللوحة، لكن لو بدّلت ملفات اللوجو/الأيقونات يدويًا:</p>
+    <table>
+      <tr><th>الملف</th><th>الاستخدام</th><th>المقاس الموصى به</th></tr>
+      <tr><td><code>logo.png</code></td><td>اللوجو في الهيدر (يظهر بارتفاع 55px)</td><td><strong>220 × 60</strong> — PNG شفاف</td></tr>
+      <tr><td><code>logo-white.png</code></td><td>اللوجو الأبيض في الفوتر</td><td><strong>220 × 60</strong> — PNG شفاف</td></tr>
+      <tr><td><code>favicon.png</code></td><td>أيقونة المتصفح</td><td><strong>32 × 32</strong></td></tr>
+      <tr><td><code>favicon/apple-touch-icon.png</code></td><td>أيقونة iPhone عند إضافة الموقع للشاشة الرئيسية</td><td><strong>180 × 180</strong></td></tr>
+      <tr><td><code>favicon/favicon-32x32.png</code></td><td>أيقونة التبويبات</td><td><strong>32 × 32</strong></td></tr>
+      <tr><td><code>favicon/favicon-16x16.png</code></td><td>أيقونة صغيرة</td><td><strong>16 × 16</strong></td></tr>
+      <tr><td><code>og-image.jpg</code></td><td>صورة رابط الموقع عند المشاركة (فيسبوك/واتساب)</td><td><strong>1200 × 630</strong> — JPG</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>⚡ خلاصة سريعة (كوبي/بيست للأدمن)</h2>
+<pre><span class="num">Hero:</span>    1920×1080  | JPG/WebP | 8MB
+<span class="num">Product:</span>  thumb 800×800 · gallery 1200×900 · story 800×600
+<span class="num">Service:</span>  800×600
+<span class="num">Project:</span>  cover 1400×900 · others 1200×800
+<span class="num">Gallery:</span>  1200×800 (أو 800×1200 رأسية)
+<span class="num">Team:</span>    500×500
+<span class="num">Logo:</span>   400×200 PNG شفاف
+<span class="num">System:</span>  600×450</pre>
+  </div>
+
+  <div class="footer">
+    دليل مقاسات الصور — AZ Aluminium ·<br>حدّثه كلما أضفنا حقل صورة جديد في لوحة التحكم.
+  </div>
+
+</div>
+</body>
+</html>

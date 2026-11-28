@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Right Aluminium Wall -->
+  <path d="M307 102 L337 82 L337 240 L307 240 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="307" y1="140" x2="337" y2="140" stroke="#cbd5e1" stroke-width="0.5"/>
+  <line x1="307" y1="200" x2="337" y2="200" stroke="#cbd5e1" stroke-width="0.5"/>
+</svg>

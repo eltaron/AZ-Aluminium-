@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="16" fill="#f8fafc"/>
+  <rect x="30" y="50" width="140" height="100" rx="8" fill="#f1f5f9"/>
+  <circle cx="55" cy="75" r="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="55" cy="75" r="3" fill="#fbbf24"/>
+  <circle cx="100" cy="75" r="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="100" cy="75" r="3" fill="#fbbf24"/>
+  <circle cx="145" cy="75" r="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="145" cy="75" r="3" fill="#fbbf24"/>
+  <rect x="34" y="88" width="132" height="3" rx="1.5" fill="#fbbf24" opacity="0.5"/>
+  <rect x="34" y="94" width="132" height="3" rx="1.5" fill="#fbbf24" opacity="0.3"/>
+  <rect x="34" y="100" width="132" height="3" rx="1.5" fill="#fbbf24" opacity="0.2"/>
+  <circle cx="160" cy="130" r="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="100" y="170" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">Premium LED</text>
+  <text x="100" y="183" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">Spots + Strip + Dimmer</text>
+</svg>

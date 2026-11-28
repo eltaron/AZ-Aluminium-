@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'groups' => [
+        'System' => 'System',
+        'Customers' => 'Customers',
+        'Products' => 'Products',
+        'Sales' => 'Sales',
+        'Projects' => 'Projects',
+        'Content' => 'Content',
+        'Support' => 'Support',
+        'Communication' => 'Communication',
+        'Purchasing' => 'Purchasing',
+    ],
+    'resources' => [
+        'appointments' => 'Appointments',
+        'contact_messages' => 'Contact Messages',
+        'coupons' => 'Coupons',
+        'customers' => 'Customers',
+        'faqs' => 'FAQs',
+        'gallery_items' => 'Gallery Items',
+        'newsletter_subscribers' => 'Newsletter Subscribers',
+        'orders' => 'Orders',
+        'pages' => 'Pages',
+        'product_categories' => 'Product Categories',
+        'products' => 'Products',
+        'product_reviews' => 'Product Reviews',
+        'projects' => 'Projects',
+        'quotes' => 'Quotes',
+        'roles' => 'Roles',
+        'services' => 'Services',
+        'team_members' => 'Team Members',
+        'testimonials' => 'Testimonials',
+        'users' => 'Users',
+        'warranty_claims' => 'Warranty Claims',
+        'pdf_submissions' => 'PDF Submissions',
+    ],
+];

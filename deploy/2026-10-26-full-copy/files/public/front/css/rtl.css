@@ -1,0 +1,442 @@
+/* ================================================================
+   RTL SUPPORT FOR ARABIC LOCALE
+   Loaded only when locale = 'ar'
+   ================================================================ */
+
+/* ---- Base Font (exclude icons & FA) ---- */
+[dir="rtl"] body,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6,
+[dir="rtl"] p, [dir="rtl"] span, [dir="rtl"] a, [dir="rtl"] li, [dir="rtl"] td, [dir="rtl"] th,
+[dir="rtl"] label, [dir="rtl"] input, [dir="rtl"] textarea, [dir="rtl"] select, [dir="rtl"] button,
+[dir="rtl"] .nav-link, [dir="rtl"] .btn, [dir="rtl"] .badge, [dir="rtl"] .dropdown-item {
+  font-family: 'Cairo', 'Poppins', sans-serif;
+}
+[dir="rtl"] i, [dir="rtl"] .fa-solid, [dir="rtl"] .fa-regular, [dir="rtl"] .fa-brands,
+[dir="rtl"] [class*="fa-"], [dir="rtl"] svg {
+  font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands' !important;
+}
+
+/* ================================================================
+   HEADER / NAVIGATION (app.css overrides)
+   ================================================================ */
+[dir="rtl"] .contact-link {
+  margin-left: 0;
+  margin-right: 20px;
+}
+
+[dir="rtl"] .header-icon {
+  margin: 0 10px;
+}
+
+[dir="rtl"] .btn-login {
+  margin-left: 0;
+  margin-right: 12px;
+}
+
+[dir="rtl"] .btn-quote {
+  margin-left: 0;
+  margin-right: 12px;
+}
+
+[dir="rtl"] .dropdown-menu-end {
+  --bs-dropdown-position: static;
+}
+
+/* ================================================================
+   BREADCRUMB ARROW FLIP
+   ================================================================ */
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
+  content: "\f060";
+}
+
+/* ================================================================
+   FOOTER (app.css overrides)
+   ================================================================ */
+[dir="rtl"] .footer-social-icon {
+  margin-right: 0;
+  margin-left: 20px;
+}
+
+[dir="rtl"] .footer-link:hover {
+  transform: translateX(-3px);
+}
+
+/* Footer bottom alignment */
+[dir="rtl"] .text-md-start {
+  text-align: right !important;
+}
+[dir="rtl"] .text-md-end {
+  text-align: left !important;
+}
+
+/* ================================================================
+   MOBILE BOTTOM NAV
+   ================================================================ */
+[dir="rtl"] .mobile-bottom-nav {
+  left: 5px;
+  right: 5px;
+}
+
+/* ================================================================
+   HERO SECTION (index.css overrides)
+   ================================================================ */
+[dir="rtl"] .hero-content {
+  padding-left: 0;
+  padding-right: 80px;
+}
+
+[dir="rtl"] .hero-side-nav {
+  right: auto;
+  left: 50px;
+}
+
+/* Hero mobile */
+@media (max-width: 991px) {
+  [dir="rtl"] .hero-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* ================================================================
+   ABOUT SECTION (index.css overrides)
+   ================================================================ */
+[dir="rtl"] .about-stat {
+  border-left: none;
+  border-right: 3px solid var(--cta-orange);
+  padding-left: 0;
+  padding-right: 20px;
+}
+
+[dir="rtl"] .decorative-dot {
+  margin-left: 0;
+  margin-right: 5px;
+}
+
+/* ================================================================
+   PRODUCTS SECTION / CAROUSEL (index.css overrides)
+   ================================================================ */
+[dir="rtl"] .carousel-controls .control-btn {
+  margin-left: 0;
+  margin-right: 12px;
+}
+
+[dir="rtl"] .carousel-outer-container {
+  padding-left: 0;
+  padding-right: calc((100vw - 1320px) / 2 + 0.75rem);
+  margin-right: 0;
+  margin-left: -100px;
+}
+
+@media (max-width: 1400px) {
+  [dir="rtl"] .carousel-outer-container {
+    padding-right: 5%;
+  }
+}
+
+@media (max-width: 991px) {
+  [dir="rtl"] .carousel-outer-container {
+    padding-right: 20px;
+    margin-left: 0;
+  }
+}
+
+[dir="rtl"] .hover-icon-box {
+  right: auto;
+  left: 30px;
+}
+
+[dir="rtl"] .popular-badge {
+  left: auto;
+  right: 30px;
+}
+
+/* ================================================================
+   STEPS SECTION (index.css overrides)
+   ================================================================ */
+[dir="rtl"] .step-accent-border {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .step-number-bg {
+  right: auto;
+  left: 20px;
+}
+
+[dir="rtl"] .step-reveal {
+  transform: translateX(30px);
+}
+
+[dir="rtl"] .step-reveal.active {
+  transform: translateX(0);
+}
+
+@media (max-width: 991px) {
+  [dir="rtl"] .step-card {
+    padding: 20px 40px 20px 20px;
+  }
+}
+
+/* ================================================================
+   GALLERY LIGHTBOX (index.css overrides)
+   ================================================================ */
+[dir="rtl"] .prev-btn {
+  left: auto;
+  right: -70px;
+}
+
+[dir="rtl"] .next-btn {
+  right: auto;
+  left: -70px;
+}
+
+@media (max-width: 991px) {
+  [dir="rtl"] .prev-btn {
+    left: auto;
+    right: 10px;
+  }
+  [dir="rtl"] .next-btn {
+    right: auto;
+    left: 10px;
+  }
+}
+
+[dir="rtl"] .btn-close-gallery {
+  right: auto;
+  left: 30px;
+}
+
+/* ================================================================
+   CTA SECTION (index.css overrides)
+   ================================================================ */
+[dir="rtl"] .btn-cta-main:hover i {
+  transform: translateX(-5px);
+}
+
+/* ================================================================
+   AUTH PAGES (auth.css overrides)
+   ================================================================ */
+[dir="rtl"] .auth-tabs .tab-link {
+  margin-right: 0;
+  margin-left: 30px;
+}
+
+/* ================================================================
+   PRODUCT DETAIL (product-detail.css overrides)
+   ================================================================ */
+[dir="rtl"] .ps-details-info {
+  padding-left: 0;
+  padding-right: 30px;
+}
+
+[dir="rtl"] .projects-carousel-wrapper {
+  margin-right: 0;
+  margin-left: -100px;
+  padding-left: 0;
+  padding-right: calc((100vw - 1320px) / 2 + 15px);
+}
+
+@media (max-width: 1400px) {
+  [dir="rtl"] .projects-carousel-wrapper {
+    padding-right: 5%;
+  }
+}
+
+@media (max-width: 991px) {
+  [dir="rtl"] .projects-carousel-wrapper {
+    padding-left: 0;
+    padding-right: 20px;
+    margin-left: 0;
+  }
+  [dir="rtl"] .ps-details-info {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+[dir="rtl"] .carousel-controls .scroll-btn {
+  margin-left: 0;
+  margin-right: 10px;
+}
+
+[dir="rtl"] .projects-slider--rotating {
+  padding-inline-start: 0;
+  padding-inline-end: calc((100vw - 1320px) / 2 + 15px);
+}
+
+@media (max-width: 1400px) {
+  [dir="rtl"] .projects-slider--rotating {
+    padding-inline-end: 5%;
+  }
+}
+
+@media (max-width: 991px) {
+  [dir="rtl"] .projects-slider--rotating {
+    padding-inline-end: 20px;
+  }
+}
+
+[dir="rtl"] .floating-model-id {
+  right: auto;
+  left: 5%;
+}
+
+[dir="rtl"] .card-top-badge {
+  left: auto;
+  right: 25px;
+}
+
+/* ================================================================
+   PRODUCTS PAGE (products.css overrides)
+   ================================================================ */
+[dir="rtl"] .header-accent-txt {
+  right: auto;
+  left: -50px;
+}
+
+[dir="rtl"] .top-selling-badge {
+  left: auto;
+  right: 25px;
+}
+
+/* ================================================================
+   QUOTE PAGE (quote.css overrides)
+   ================================================================ */
+[dir="rtl"] .pc-badge {
+  left: auto;
+  right: 16px;
+}
+
+/* ================================================================
+   CUSTOMER PORTAL (customer.css overrides)
+   ================================================================ */
+[dir="rtl"] .c-sidebar {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid #e2e8f0;
+}
+
+[dir="rtl"] .c-sidebar .user-card .u-arrow {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .c-main {
+  margin-left: 0;
+  margin-right: var(--sidebar-w);
+}
+
+@media (max-width: 991px) {
+  [dir="rtl"] .c-sidebar {
+    transform: translateX(100%);
+  }
+  [dir="rtl"] .c-sidebar.open {
+    transform: translateX(0);
+  }
+  [dir="rtl"] .c-main {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* ================================================================
+   VENDOR PORTAL (vendor.css overrides)
+   ================================================================ */
+[dir="rtl"] .v-sidebar {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .v-sidebar .user-card .u-arrow {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .v-main {
+  margin-left: 0;
+  margin-right: var(--sidebar-w);
+}
+
+@media (max-width: 991px) {
+  [dir="rtl"] .v-sidebar {
+    transform: translateX(100%);
+  }
+  [dir="rtl"] .v-sidebar.open {
+    transform: translateX(0);
+  }
+  [dir="rtl"] .v-main {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* ================================================================
+   TECHNICIAN PORTAL (technician.css overrides)
+   ================================================================ */
+[dir="rtl"] .t-sidebar {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+[dir="rtl"] .t-sidebar .sb-brand::after {
+  left: auto;
+  right: 24px;
+}
+
+[dir="rtl"] .t-sidebar .nav-item.active::before {
+  border-radius: 3px 0 0 3px;
+}
+
+[dir="rtl"] .t-sidebar .user-card .u-arrow {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .t-main {
+  margin-left: 0;
+  margin-right: var(--sidebar-w);
+}
+
+[dir="rtl"] .mobile-header .mh-right {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .schedule-timeline {
+  padding-left: 0;
+  padding-right: 28px;
+}
+
+@media (max-width: 991px) {
+  [dir="rtl"] .t-sidebar {
+    transform: translateX(100%);
+  }
+  [dir="rtl"] .t-sidebar.open {
+    transform: translateX(0);
+  }
+  [dir="rtl"] .t-main {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* ================================================================
+   BOOTSTRAP UTILITY OVERRIDES
+   ================================================================ */
+[dir="rtl"] .ms-1 { margin-left: 0 !important; margin-right: 0.25rem !important; }
+[dir="rtl"] .ms-2 { margin-left: 0 !important; margin-right: 0.5rem !important; }
+[dir="rtl"] .ms-3 { margin-left: 0 !important; margin-right: 0.75rem !important; }
+[dir="rtl"] .me-2 { margin-right: 0 !important; margin-left: 0.5rem !important; }
+[dir="rtl"] .ps-2 { padding-left: 0 !important; padding-right: 0.5rem !important; }
+[dir="rtl"] .pe-2 { padding-right: 0 !important; padding-left: 0.5rem !important; }
+[dir="rtl"] .px-lg-5 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+
+/* Navbar-expand flips */
+[dir="rtl"] .navbar-nav {
+  margin-left: 0;
+  margin-right: auto;
+}

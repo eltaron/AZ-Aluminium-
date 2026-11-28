@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="{{ $lang ?? 'nl' }}" dir="{{ ($lang ?? 'nl') === 'ar' ? 'rtl' : 'ltr' }}">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{ __('frontend.pdf_forms.zip_perde.page_title') }}</title>
+        <style>
+            :root {
+                --primary-blue: #1a3b5d;
+                --accent-orange: #d18e4a;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                color: #333;
+                margin: 0;
+                padding: 20px;
+                background-color: #f4f4f4;
+            }
+
+            .container {
+                background-color: white;
+                width: 1000px;
+                margin: 0 auto;
+                padding: 40px;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 20px;
+                border-bottom: 2px solid var(--primary-blue);
+                padding-bottom: 10px;
+            }
+
+            .header-titles h1 {
+                color: var(--primary-blue);
+                font-size: 36px;
+                margin: 0;
+            }
+
+            .header-titles h2 {
+                color: var(--primary-blue);
+                font-size: 24px;
+                margin: 0;
+                font-weight: normal;
+            }
+
+            .logo-placeholder {
+                width: 120px;
+                text-align: right;
+            }
+            .logo-placeholder img {
+                max-width: 100%;
+                height: 60px;
+            }
+            .main-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 50px;
+            }
+
+            .section-title {
+                font-weight: bold;
+                font-size: 15px;
+                margin: 15px 0 10px 0;
+                color: #000;
+            }
+
+            .section-title span {
+                color: var(--accent-orange);
+                margin-right: 5px;
+            }
+
+            .orange-input-group {
+                margin-bottom: 15px;
+            }
+
+            .orange-input {
+                border: 1px solid var(--accent-orange);
+                width: 100%;
+                height: 28px;
+                outline: none;
+                padding: 0 5px;
+                box-sizing: border-box;
+                margin-top: 5px;
+            }
+
+            .checkbox-list {
+                margin-bottom: 15px;
+            }
+
+            label.checkbox-label {
+                display: flex;
+                align-items: center;
+                font-size: 14px;
+                cursor: pointer;
+                margin-bottom: 6px;
+                font-weight: normal;
+            }
+
+            input[type="checkbox"] {
+                appearance: none;
+                width: 18px;
+                height: 18px;
+                border: 1px solid var(--primary-blue);
+                margin-right: 10px;
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            input[type="checkbox"]:checked::after {
+                content: "\2714";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: var(--accent-orange);
+                font-size: 14px;
+            }
+
+            .inline-checkboxes {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 15px;
+            }
+
+            .full-width-box {
+                width: 100%;
+                border: 1px solid var(--accent-orange);
+                height: 100px;
+                margin-top: 30px;
+                padding: 10px;
+                resize: none;
+                box-sizing: border-box;
+            }
+
+            footer {
+                margin-top: 30px;
+                text-align: center;
+                font-size: 12px;
+                color: var(--primary-blue);
+                font-weight: bold;
+                line-height: 1.5;
+            }
+
+            .orange-text {
+                color: var(--accent-orange);
+            }
+
+            .top-empty-box {
+                border: 1px solid var(--accent-orange);
+                height: 35px;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            .submit-btn {
+                display: inline-block;
+                background-color: var(--primary-blue);
+                color: white;
+                border: none;
+                padding: 12px 30px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                text-transform: uppercase;
+                margin-top: 20px;
+            }
+            .submit-btn:hover {
+                background-color: #15334a;
+            }
+
+            .back-link {
+                display: inline-block;
+                margin-bottom: 15px;
+                color: var(--primary-blue);
+                font-size: 14px;
+                text-decoration: none;
+            }
+            .back-link:hover {
+                text-decoration: underline;
+            }
+
+            .alert {
+                padding: 12px 16px;
+                border-radius: 4px;
+                margin-bottom: 20px;
+                font-size: 14px;
+            }
+            .alert-success {
+                background-color: #d4edda;
+                color: #155724;
+                border: 1px solid #c3e6cb;
+            }
+            .alert-error {
+                background-color: #f8d7da;
+                color: #721c24;
+                border: 1px solid #f5c6cb;
+            }
+            [dir="rtl"] .container { direction: rtl; text-align: right; }
+            [dir="rtl"] header { flex-direction: row-reverse; }
+            [dir="rtl"] .field { flex-direction: row-reverse; }
+            [dir="rtl"] .field input { margin-left: 0; margin-right: 10px; }
+            [dir="rtl"] .indent-inline { padding-left: 0; padding-right: 20px; }
+            [dir="rtl"] label { flex-direction: row-reverse; }
+            [dir="rtl"] input[type="checkbox"], [dir="rtl"] input[type="radio"] { margin-right: 0; margin-left: 6px; }
+            [dir="rtl"] .num { margin-right: 0; margin-left: 5px; }
+            [dir="rtl"] footer { direction: rtl; }
+
+            /* ─── Brand overlay (shared) ─── */
+            :root {
+                --primary: #12314f;
+                --primary-2: #1a3b5d;
+                --primary-soft: #eaf1f8;
+                --accent: #d18e4a;
+                --accent-2: #b97a35;
+                --accent-soft: #fdf3e7;
+                --ink: #1f2a37;
+                --muted: #67778a;
+                --line: #e3e8ee;
+                --line-strong: #cfd8e1;
+                --bg: #eef1f5;
+                --field-bg: #fbfcfe;
+                --white: #ffffff;
+                --radius: 12px;
+                --shadow-sm: 0 1px 2px rgba(18,49,79,.06), 0 1px 3px rgba(18,49,79,.05);
+                --shadow-lg: 0 12px 30px rgba(18,49,79,.12), 0 3px 8px rgba(18,49,79,.06);
+                --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+            }
+
+            * { box-sizing: border-box; }
+
+            body {
+                font-family: var(--font-body);
+                color: var(--ink);
+                margin: 0;
+                padding: 28px 16px;
+                background: linear-gradient(160deg, #e8edf3 0%, #f5f6f9 60%, #eef1f5 100%);
+                min-height: 100vh;
+            }
+
+            .container {
+                background: var(--white);
+                max-width: 1000px;
+                margin: 0 auto;
+                border-radius: 16px;
+                box-shadow: var(--shadow-lg);
+                overflow: hidden;
+            }
+
+            .doc-topbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 16px;
+                flex-wrap: wrap;
+                padding: 18px 34px;
+                background: linear-gradient(120deg, var(--primary) 0%, var(--primary-2) 60%, #24507e 100%);
+                color: #fff;
+            }
+            .doc-topbar .brand { display: flex; align-items: center; gap: 14px; }
+            .doc-topbar .brand img { height: 44px; width: auto; display: block; }
+            .doc-topbar .brand .brand-name { font-weight: 800; letter-spacing: 2px; font-size: 17px; text-transform: uppercase; }
+            .doc-topbar .brand .brand-sub { font-size: 11px; opacity: .75; letter-spacing: .5px; }
+            .doc-topbar .doc-badge {
+                display: inline-flex; align-items: center; gap: 8px;
+                background: rgba(255,255,255,.12);
+                border: 1px solid rgba(255,255,255,.25);
+                padding: 7px 14px; border-radius: 50px;
+                font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+            }
+            .doc-topbar .doc-badge::before {
+                content: ""; width: 8px; height: 8px; border-radius: 50%;
+                background: var(--accent); box-shadow: 0 0 0 3px rgba(209,142,74,.35);
+            }
+
+            .back-link {
+                display: inline-flex; align-items: center; gap: 6px;
+                margin: 18px 34px 0;
+                color: var(--primary); font-size: 13px; font-weight: 600; text-decoration: none;
+            }
+            .back-link:hover { color: var(--accent); }
+
+            .alert { padding: 12px 16px; border-radius: 10px; margin: 16px 34px 0; font-size: 14px; }
+            .alert-success { background-color: #e7f6ec; color: #155724; border: 1px solid #bfe6cb; }
+            .alert-error { background-color: #fdeeef; color: #7f1d1d; border: 1px solid #f5c6cb; }
+
+            header {
+                padding: 24px 34px 8px;
+                border-bottom: none;
+                margin-bottom: 6px;
+            }
+            header h1,
+            .header-titles h1 {
+                color: var(--primary);
+                font-size: 26px;
+                font-weight: 800;
+                letter-spacing: .3px;
+                margin: 0;
+            }
+            header h2,
+            .header-titles h2 { color: var(--muted); font-size: 15px; font-weight: 500; margin: 6px 0 0; }
+
+            .toolbar {
+                display: flex;
+                gap: 14px;
+                margin: 16px 34px 8px;
+                padding: 14px 16px;
+                background: var(--primary-soft);
+                border: 1px solid #d5e2ef;
+                border-radius: var(--radius);
+                align-items: center;
+                flex-wrap: wrap;
+            }
+            .toolbar label { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--primary); margin: 0; }
+            .toolbar select {
+                padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 8px;
+                font-size: 13px; background: var(--white); color: var(--ink);
+                min-width: 170px; box-shadow: var(--shadow-sm);
+            }
+            .toolbar select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(209,142,74,.2); }
+
+            .section-title {
+                color: var(--primary);
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+                font-size: 14px;
+                border-left: 4px solid var(--accent);
+                padding-left: 10px;
+                margin: 16px 0 12px;
+            }
+            .section-title span { color: var(--accent); }
+
+            input[type="text"], input[type="number"], input[type="date"], select, textarea {
+                border: 1px solid var(--line-strong);
+                border-radius: 8px;
+                background: var(--field-bg);
+                color: var(--ink);
+            }
+            input:focus, select:focus, textarea:focus {
+                outline: none;
+                border-color: var(--accent);
+                background: var(--white);
+                box-shadow: 0 0 0 3px rgba(209,142,74,.18);
+            }
+
+            .submit-btn {
+                background: linear-gradient(120deg, var(--primary), var(--primary-2));
+                color: #fff;
+                border: none;
+                padding: 12px 30px;
+                font-size: 14px;
+                font-weight: 800;
+                letter-spacing: .6px;
+                text-transform: uppercase;
+                cursor: pointer;
+                border-radius: 50px;
+                box-shadow: 0 6px 16px rgba(18,49,79,.3);
+                transition: transform .15s, box-shadow .2s;
+            }
+            .submit-btn:hover { transform: translateY(-1px); }
+
+            footer {
+                margin-top: 30px;
+                background: linear-gradient(120deg, #0e2942, var(--primary-2));
+                color: rgba(255,255,255,.85);
+                padding: 24px 34px 18px;
+                border-top: 4px solid var(--accent);
+                text-align: center;
+                line-height: 1.7;
+            }
+            footer p { margin: 6px 0; font-size: 12px; letter-spacing: .3px; }
+            footer .doc-footer-brand { font-weight: 800; letter-spacing: 2px; color: #fff; font-size: 14px; margin-bottom: 10px; }
+            footer .doc-footer-brand span { color: var(--accent); }
+            footer .address, footer .orange-text { color: var(--accent); font-weight: 600; }
+
+            [dir="rtl"] .section-title { border-left: none; border-right: 4px solid var(--accent); padding-left: 0; padding-right: 10px; }
+            [dir="rtl"] .doc-topbar .brand { flex-direction: row-reverse; }
+
+            @media (max-width: 640px) {
+                body { padding: 12px 8px; }
+                .doc-topbar { padding: 14px 18px; }
+                header { padding: 20px 18px 4px; }
+                header h1, .header-titles h1 { font-size: 21px; }
+                .toolbar { margin-left: 14px; margin-right: 14px; }
+                .back-link, .alert { margin-left: 14px; margin-right: 14px; }
+                footer { padding: 18px 18px 14px; }
+            }
+
+            @media print {
+                body { background: none; padding: 0; }
+                .container { box-shadow: none; border-radius: 0; max-width: 100%; }
+                .back-link, .toolbar, .alert { display: none !important; }
+                footer { background: none; color: #333; border-top-color: #999; }
+                footer .doc-footer-brand { color: #333; }
+                footer .doc-footer-brand span { color: var(--accent); }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            @php $readOnly = $readOnly ?? false; @endphp
+            <div class="doc-topbar">
+                <div class="brand">
+                    <img src="{{ asset('front/images/logo-white.png') }}" alt="AZ Aluminium" onerror="this.style.display='none'">
+                    <div>
+                        <div class="brand-name">AZ Aluminium</div>
+                        <div class="brand-sub">{{ __('frontend.pdf_forms.common.brand_tagline') }}</div>
+                    </div>
+                </div>
+                <span class="doc-badge">{{ __('frontend.pdf_forms.common.official_form') }}</span>
+            </div>
+            <a href="/" class="back-link">{{ __('frontend.pdf_forms.common.back') }}</a>
+
+            @if(session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+            @if(session('error'))
+                <div class="alert alert-error">{{ session('error') }}</div>
+            @endif
+
+            @if($readOnly)
+                <div style="background:#e8f4fd;border:1px solid #b3d9f2;padding:12px 16px;border-radius:4px;margin-bottom:20px;font-size:14px;color:#0c5a94;">
+                    <strong>{{ __('frontend.pdf_forms.common.view_mode') }}</strong> &#8212; {{ __('frontend.pdf_forms.common.view_mode_desc') }}
+                    <a href="{{ url()->previous() }}" style="margin-left:12px;color:#0c5a94;text-decoration:underline;">&#8592; {{ __('frontend.pdf_forms.common.back_to_admin') }}</a>
+                </div>
+            @endif
+
+            <div style="display:flex; gap:12px; margin-bottom:20px; align-items:center; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <label style="font-weight:bold; font-size:13px; margin:0;">{{ __('frontend.pdf_forms.common.language') }}</label>
+                    <select id="lang-select" onchange="window.location.href='{{ url()->current() }}?lang='+this.value+'&customer_id='+document.getElementById('customer-select').value" style="padding:6px 10px; border:1px solid var(--accent); border-radius:4px; font-size:13px;">
+                        <option value="en" {{ ($lang ?? 'nl') === 'en' ? 'selected' : '' }}>English</option>
+                        <option value="ar" {{ ($lang ?? '') === 'ar' ? 'selected' : '' }}>العربية</option>
+                        <option value="nl" {{ ($lang ?? '') === 'nl' ? 'selected' : '' }}>Nederlands</option>
+                        <option value="de" {{ ($lang ?? '') === 'de' ? 'selected' : '' }}>Deutsch</option>
+                        <option value="fr" {{ ($lang ?? '') === 'fr' ? 'selected' : '' }}>Français</option>
+                        <option value="tr" {{ ($lang ?? '') === 'tr' ? 'selected' : '' }}>Türkçe</option>
+                    </select>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <label style="font-weight:bold; font-size:13px; margin:0;">{{ __('frontend.pdf_forms.common.customer') }}</label>
+                    <select id="customer-select" onchange="window.location.href='{{ url()->current() }}?lang='+document.getElementById('lang-select').value+'&customer_id='+this.value" style="padding:6px 10px; border:1px solid var(--accent); border-radius:4px; font-size:13px; min-width:200px;">
+                        <option value="">{{ __('frontend.pdf_forms.common.select_customer') }}</option>
+                        @foreach($customers as $customer)
+                            <option value="{{ $customer->id }}" {{ ($selectedCustomer->id ?? '') === $customer->id ? 'selected' : '' }}>{{ $customer->company_name }}{{ $customer->contact_name ? ' - '.$customer->contact_name : '' }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ route('pdf-form.submit', 'zip-perde') }}">
+                @csrf
+                <input type="hidden" name="customer_id" value="{{ $selectedCustomer->id ?? '' }}">
+                <input type="hidden" name="lang" value="{{ $lang ?? 'nl' }}">
+            <header>
+                <div class="header-titles">
+                    <h1>{{ __('frontend.pdf_forms.zip_perde.title') }}</h1>
+                    <h2>{{ __('frontend.pdf_forms.zip_perde.subtitle') }}</h2>
+                </div>
+                <div class="logo-placeholder">
+                    <img
+                        src="{{ asset('front/images/logo.png') }}"
+                        alt="{{ __('frontend.pdf_forms.common.logo_alt') }}"
+                        onerror="this.style.display = 'none'"
+                    />
+                </div>
+            </header>
+
+            <div class="main-grid">
+                <!-- Column 1 -->
+                <div class="column">
+                    <div class="top-empty-box"></div>
+
+                    <div class="section-title"><span>1.</span>{{ __('frontend.pdf_forms.zip_perde.section_1_perde_turu') }}</div>
+                    <div class="checkbox-list" style="padding-left: 20px">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_1_perde_turu][]" value="Tavan perdes" {{ isset($existingSubmission->form_data['kolom_1_perde_turu']) && in_array('Tavan perdes', (array)$existingSubmission->form_data['kolom_1_perde_turu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_tavan_perdes') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_1_perde_turu][]" value="Yan perde" {{ isset($existingSubmission->form_data['kolom_1_perde_turu']) && in_array('Yan perde', (array)$existingSubmission->form_data['kolom_1_perde_turu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_yan_perde') }}</label
+                        >
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title">
+                            <span>2.</span>{{ __('frontend.pdf_forms.zip_perde.section_2_genislik') }}
+                        </div>
+                        <input type="text" class="orange-input" name="form_data[kolom_1_genislik]" value="{{ $existingSubmission->form_data['kolom_1_genislik'] ?? '' }}"  @if($readOnly) readonly @endif />
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title">
+                            <span>3.</span>{{ __('frontend.pdf_forms.zip_perde.section_3_yukseklik') }}
+                        </div>
+                        <input type="text" class="orange-input" name="form_data[kolom_1_yukseklik]" value="{{ $existingSubmission->form_data['kolom_1_yukseklik'] ?? '' }}"  @if($readOnly) readonly @endif />
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title"><span>4.</span>{{ __('frontend.pdf_forms.zip_perde.section_4_adet') }}</div>
+                        <input type="text" class="orange-input" name="form_data[kolom_1_adet]" value="{{ $existingSubmission->form_data['kolom_1_adet'] ?? '' }}"  @if($readOnly) readonly @endif />
+                    </div>
+
+                    <div class="section-title">
+                        <span>5.</span>{{ __('frontend.pdf_forms.zip_perde.section_5_aluminyum') }}
+                    </div>
+                    <div class="checkbox-list" style="padding-left: 20px">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_1_aluminyum][]" value="Antrasit" {{ isset($existingSubmission->form_data['kolom_1_aluminyum']) && in_array('Antrasit', (array)$existingSubmission->form_data['kolom_1_aluminyum']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_antrasit') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_1_aluminyum][]" value="Krem" {{ isset($existingSubmission->form_data['kolom_1_aluminyum']) && in_array('Krem', (array)$existingSubmission->form_data['kolom_1_aluminyum']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_krem') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_1_aluminyum][]" value="Siyah" {{ isset($existingSubmission->form_data['kolom_1_aluminyum']) && in_array('Siyah', (array)$existingSubmission->form_data['kolom_1_aluminyum']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_siyah') }}</label
+                        >
+                        <input type="text" class="orange-input" name="form_data[kolom_1_aluminyum_other]" value="{{ $existingSubmission->form_data['kolom_1_aluminyum_other'] ?? '' }}"  @if($readOnly) readonly @endif />
+                    </div>
+
+                    <div class="section-title"><span>6.</span>{{ __('frontend.pdf_forms.zip_perde.section_6_kumas_turu') }}</div>
+                    <div class="inline-checkboxes">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_1_kumas_turu][]" value="Copaco" {{ isset($existingSubmission->form_data['kolom_1_kumas_turu']) && in_array('Copaco', (array)$existingSubmission->form_data['kolom_1_kumas_turu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_copaco') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_1_kumas_turu][]" value="Serge Ferrari" {{ isset($existingSubmission->form_data['kolom_1_kumas_turu']) && in_array('Serge Ferrari', (array)$existingSubmission->form_data['kolom_1_kumas_turu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_serge_ferrari') }}</label
+                        >
+                    </div>
+
+                    <div class="section-title">
+                        <span>7.</span>{{ __('frontend.pdf_forms.zip_perde.section_7_kumas_rengi') }}
+                    </div>
+                    <input type="text" class="orange-input" name="form_data[kolom_1_kumas_rengi]" value="{{ $existingSubmission->form_data['kolom_1_kumas_rengi'] ?? '' }}"  @if($readOnly) readonly @endif />
+
+                    <div class="section-title"><span>8.</span>{{ __('frontend.pdf_forms.zip_perde.section_8_motor_tipi') }}</div>
+                    <input type="text" class="orange-input" name="form_data[kolom_1_motor_tipi]" value="{{ $existingSubmission->form_data['kolom_1_motor_tipi'] ?? '' }}"  @if($readOnly) readonly @endif />
+
+                    <div class="section-title"><span>9.</span>{{ __('frontend.pdf_forms.zip_perde.section_9_motor_yonu') }}</div>
+                    <div class="inline-checkboxes">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_1_motor_yonu][]" value="Sag" {{ isset($existingSubmission->form_data['kolom_1_motor_yonu']) && in_array('Sag', (array)$existingSubmission->form_data['kolom_1_motor_yonu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_sag') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_1_motor_yonu][]" value="Sol" {{ isset($existingSubmission->form_data['kolom_1_motor_yonu']) && in_array('Sol', (array)$existingSubmission->form_data['kolom_1_motor_yonu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_sol') }}</label
+                        >
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="column">
+                    <div class="top-empty-box"></div>
+
+                    <div class="section-title"><span>1.</span>{{ __('frontend.pdf_forms.zip_perde.section_1_perde_turu') }}</div>
+                    <div class="checkbox-list" style="padding-left: 20px">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_2_perde_turu][]" value="Tavan perdes" {{ isset($existingSubmission->form_data['kolom_2_perde_turu']) && in_array('Tavan perdes', (array)$existingSubmission->form_data['kolom_2_perde_turu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_tavan_perdes') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_2_perde_turu][]" value="Yan perde" {{ isset($existingSubmission->form_data['kolom_2_perde_turu']) && in_array('Yan perde', (array)$existingSubmission->form_data['kolom_2_perde_turu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_yan_perde') }}</label
+                        >
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title">
+                            <span>2.</span>{{ __('frontend.pdf_forms.zip_perde.section_2_genislik') }}
+                        </div>
+                        <input type="text" class="orange-input" name="form_data[kolom_2_genislik]" value="{{ $existingSubmission->form_data['kolom_2_genislik'] ?? '' }}"  @if($readOnly) readonly @endif />
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title">
+                            <span>3.</span>{{ __('frontend.pdf_forms.zip_perde.section_3_yukseklik') }}
+                        </div>
+                        <input type="text" class="orange-input" name="form_data[kolom_2_yukseklik]" value="{{ $existingSubmission->form_data['kolom_2_yukseklik'] ?? '' }}"  @if($readOnly) readonly @endif />
+                    </div>
+
+                    <div class="orange-input-group">
+                        <div class="section-title"><span>4.</span>{{ __('frontend.pdf_forms.zip_perde.section_4_adet') }}</div>
+                        <input type="text" class="orange-input" name="form_data[kolom_2_adet]" value="{{ $existingSubmission->form_data['kolom_2_adet'] ?? '' }}"  @if($readOnly) readonly @endif />
+                    </div>
+
+                    <div class="section-title">
+                        <span>5.</span>{{ __('frontend.pdf_forms.zip_perde.section_5_aluminyum') }}
+                    </div>
+                    <div class="checkbox-list" style="padding-left: 20px">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_2_aluminyum][]" value="Antrasit" {{ isset($existingSubmission->form_data['kolom_2_aluminyum']) && in_array('Antrasit', (array)$existingSubmission->form_data['kolom_2_aluminyum']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_antrasit') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_2_aluminyum][]" value="Krem" {{ isset($existingSubmission->form_data['kolom_2_aluminyum']) && in_array('Krem', (array)$existingSubmission->form_data['kolom_2_aluminyum']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_krem') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_2_aluminyum][]" value="Siyah" {{ isset($existingSubmission->form_data['kolom_2_aluminyum']) && in_array('Siyah', (array)$existingSubmission->form_data['kolom_2_aluminyum']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_siyah') }}</label
+                        >
+                        <input type="text" class="orange-input" name="form_data[kolom_2_aluminyum_other]" value="{{ $existingSubmission->form_data['kolom_2_aluminyum_other'] ?? '' }}"  @if($readOnly) readonly @endif />
+                    </div>
+
+                    <div class="section-title"><span>6.</span>{{ __('frontend.pdf_forms.zip_perde.section_6_kumas_turu') }}</div>
+                    <div class="inline-checkboxes">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_2_kumas_turu][]" value="Copaco" {{ isset($existingSubmission->form_data['kolom_2_kumas_turu']) && in_array('Copaco', (array)$existingSubmission->form_data['kolom_2_kumas_turu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_copaco') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_2_kumas_turu][]" value="Serge Ferrari" {{ isset($existingSubmission->form_data['kolom_2_kumas_turu']) && in_array('Serge Ferrari', (array)$existingSubmission->form_data['kolom_2_kumas_turu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_serge_ferrari') }}</label
+                        >
+                    </div>
+
+                    <div class="section-title">
+                        <span>7.</span>{{ __('frontend.pdf_forms.zip_perde.section_7_kumas_rengi') }}
+                    </div>
+                    <input type="text" class="orange-input" name="form_data[kolom_2_kumas_rengi]" value="{{ $existingSubmission->form_data['kolom_2_kumas_rengi'] ?? '' }}"  @if($readOnly) readonly @endif />
+
+                    <div class="section-title"><span>8.</span>{{ __('frontend.pdf_forms.zip_perde.section_8_motor_tipi') }}</div>
+                    <input type="text" class="orange-input" name="form_data[kolom_2_motor_tipi]" value="{{ $existingSubmission->form_data['kolom_2_motor_tipi'] ?? '' }}"  @if($readOnly) readonly @endif />
+
+                    <div class="section-title"><span>9.</span>{{ __('frontend.pdf_forms.zip_perde.section_9_motor_yonu') }}</div>
+                    <div class="inline-checkboxes">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_2_motor_yonu][]" value="Sag" {{ isset($existingSubmission->form_data['kolom_2_motor_yonu']) && in_array('Sag', (array)$existingSubmission->form_data['kolom_2_motor_yonu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_sag') }}</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" name="form_data[kolom_2_motor_yonu][]" value="Sol" {{ isset($existingSubmission->form_data['kolom_2_motor_yonu']) && in_array('Sol', (array)$existingSubmission->form_data['kolom_2_motor_yonu']) ? 'checked' : '' }}  @if($readOnly) disabled @endif /> {{ __('frontend.pdf_forms.zip_perde.opt_sol') }}</label
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <textarea
+                class="full-width-box"
+                placeholder="{{ __('frontend.pdf_forms.zip_perde.placeholder_notlar') }}"
+                name="form_data[notlar]"
+             @if($readOnly) readonly @endif>{{ $existingSubmission->form_data['notlar'] ?? '' }}</textarea>
+
+            @if(!$readOnly)
+            <div style="text-align: center; margin-top: 20px;">
+                <button type="submit" class="submit-btn">{{ __('frontend.pdf_forms.common.submit') }}</button>
+            </div>
+            @endif
+
+            </form>
+
+            <footer>
+                <div class="doc-footer-brand">AZ <span>ALUMINIUM</span></div>
+                <p>
+                    WEB: AZALUMINIUM.COM &nbsp;||&nbsp; MAIL: INFO@AZALUMINIUM.COM &nbsp;||&nbsp; WHATSAPP:
+                    +31642035804
+                </p>
+                <p>
+                    BTW: NL005077604B83 &nbsp;||&nbsp; KVK: 94342814 &nbsp;||&nbsp; IBAN: NL52 INGB 58 3142
+                    0107
+                </p>
+                <p class="address">{{ __('frontend.static.pages_pdf_forms_zip_perde.lupinestraat_3_9_6841gb_arnhem_nederla') }}</p>
+            </footer>
+        </div>
+    </body>
+</html>

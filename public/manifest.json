@@ -1,0 +1,27 @@
+{
+    "id": "./",
+    "name": "AZ Aluminium",
+    "short_name": "AZ Aluminium",
+    "description": "Premium Aluminium and Glass solutions. Precision engineering for doors, windows, and facades.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "display_override": ["standalone", "minimal-ui"],
+    "orientation": "any",
+    "theme_color": "#1b405e",
+    "background_color": "#ffffff",
+    "lang": "en",
+    "dir": "auto",
+    "categories": ["business", "shopping"],
+    "icons": [
+        { "src": "front/images/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "front/images/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "front/images/pwa/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+        { "src": "front/images/pwa/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        { "name": "Products", "url": "./products", "icons": [{ "src": "front/images/pwa/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Request a Quote", "url": "./quote", "icons": [{ "src": "front/images/pwa/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Contact", "url": "./contact", "icons": [{ "src": "front/images/pwa/icon-192.png", "sizes": "192x192" }] }
+    ]
+}

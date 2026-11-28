@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="16" fill="#f8fafc"/>
+  <circle cx="100" cy="70" r="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M100 46 L100 42 M100 98 L100 94 M76 70 L72 70 M128 70 L124 70 M83 53 L80 50 M117 87 L120 90 M83 87 L80 90 M117 53 L120 50" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  <rect x="40" y="100" width="120" height="60" rx="8" fill="#e2e8f0"/>
+  <text x="100" y="135" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">No Sun</text>
+  <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">Protection</text>
+</svg>

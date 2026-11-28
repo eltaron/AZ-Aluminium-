@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'groups' => [
+        'System' => 'النظام',
+        'Customers' => 'العملاء',
+        'Products' => 'المنتجات',
+        'Sales' => 'المبيعات',
+        'Projects' => 'المشاريع',
+        'Content' => 'المحتوى',
+        'Support' => 'الدعم',
+        'Communication' => 'التواصل',
+        'Purchasing' => 'المشتريات',
+    ],
+    'resources' => [
+        'appointments' => 'المواعيد',
+        'contact_messages' => 'رسائل التواصل',
+        'coupons' => 'كوبونات الخصم',
+        'customers' => 'العملاء',
+        'faqs' => 'الأسئلة الشائعة',
+        'gallery_items' => 'معرض الصور',
+        'newsletter_subscribers' => 'مشتركي النشرة',
+        'orders' => 'الطلبات',
+        'pages' => 'الصفحات',
+        'product_categories' => 'تصنيفات المنتجات',
+        'products' => 'المنتجات',
+        'product_reviews' => 'تقييمات المنتجات',
+        'projects' => 'المشاريع',
+        'quotes' => 'عروض الأسعار',
+        'roles' => 'الصلاحيات',
+        'services' => 'الخدمات',
+        'team_members' => 'فريق العمل',
+        'testimonials' => 'آراء العملاء',
+        'users' => 'المستخدمين',
+        'warranty_claims' => 'مطالبات الضمان',
+        'pdf_submissions' => 'إرسالات PDF',
+    ],
+];

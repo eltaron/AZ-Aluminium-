@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Standard Gutter overlay -->
+  <path d="M48 82 L200 53 L352 82" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M48 85 L48 90 L55 90 L55 85" fill="#94a3b8"/>
+  <path d="M352 85 L352 90 L345 90 L345 85" fill="#94a3b8"/>
+</svg>

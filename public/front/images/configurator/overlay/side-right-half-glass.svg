@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Right Half Glass Panel -->
+  <path d="M307 102 L337 82 L337 170 L307 170 Z" fill="rgba(180,210,240,0.2)" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M307 170 L337 170 L337 240 L307 240 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+</svg>

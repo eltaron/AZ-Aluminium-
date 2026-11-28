@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="16" fill="#f1f5f9"/>
+  <path d="M20 80 L100 30 L180 80" stroke="#94a3b8" stroke-width="3" fill="none"/>
+  <rect x="20" y="80" width="160" height="6" fill="#cbd5e1"/>
+  <rect x="30" y="86" width="140" height="80" rx="4" fill="rgba(241,245,249,0.8)"/>
+  <path d="M40 90 L160 90 M40 110 L160 110 M40 130 L160 130 M40 150 L160 150" stroke="rgba(203,213,225,0.4)" stroke-width="1"/>
+  <text x="100" y="175" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">Polycarbonate</text>
+  <text x="100" y="188" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">Opal</text>
+</svg>

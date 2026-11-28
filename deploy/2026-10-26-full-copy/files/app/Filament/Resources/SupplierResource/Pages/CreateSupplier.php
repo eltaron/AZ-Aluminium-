@@ -1,0 +1,16 @@
+<?php
+namespace App\Filament\Resources\SupplierResource\Pages;
+use App\Filament\Resources\SupplierResource;
+use Filament\Resources\Pages\CreateRecord;
+
+class CreateSupplier extends CreateRecord
+{
+    protected static string $resource = SupplierResource::class;
+
+    protected function afterCreate(): void
+    {
+        if (! empty($this->data['create_portal_account'])) {
+            SupplierResource::grantPortal($this->record);
+        }
+    }
+}

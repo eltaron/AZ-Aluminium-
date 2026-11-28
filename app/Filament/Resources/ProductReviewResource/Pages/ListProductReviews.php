@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Filament\Resources\ProductReviewResource\Pages;
+
+use App\Filament\Resources\ProductReviewResource;
+use App\Filament\Widgets\ProductReviewStatsOverview;
+use Filament\Actions;
+use Filament\Resources\Pages\ListRecords;
+
+class ListProductReviews extends ListRecords
+{
+    protected static string $resource = ProductReviewResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Actions\CreateAction::make(),
+        ];
+    }
+
+    protected function getHeaderWidgets(): array
+    {
+        return [
+            ProductReviewStatsOverview::class,
+        ];
+    }
+}

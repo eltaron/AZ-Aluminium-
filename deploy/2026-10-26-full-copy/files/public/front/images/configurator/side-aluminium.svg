@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="16" fill="#f1f5f9"/>
+  <rect x="20" y="40" width="4" height="130" rx="2" fill="#64748b"/>
+  <path d="M24 50 L100 30 L180 50" stroke="#cbd5e1" stroke-width="2" fill="none"/>
+  <rect x="24" y="50" width="156" height="4" fill="#e2e8f0"/>
+  <rect x="28" y="54" width="60" height="116" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="100" y="185" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">Aluminium Wall</text>
+</svg>

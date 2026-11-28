@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PVC Fiyat Teklifi Talebi</title>
+        <style>
+            :root {
+                --primary-blue: #1a3b5d;
+                --accent-orange: #d18e4a;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                color: #333;
+                margin: 0;
+                padding: 20px;
+                background-color: #f4f4f4;
+            }
+
+            .container {
+                background-color: white;
+                width: 1000px;
+                margin: 0 auto;
+                padding: 40px;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 20px;
+                border-bottom: 2px solid var(--primary-blue);
+                padding-bottom: 10px;
+            }
+
+            .header-titles h1 {
+                color: var(--primary-blue);
+                font-size: 36px;
+                margin: 0;
+            }
+
+            .header-titles h2 {
+                color: var(--primary-blue);
+                font-size: 24px;
+                margin: 0;
+                font-weight: normal;
+            }
+
+            .logo-placeholder {
+                width: 120px;
+                text-align: right;
+            }
+            .logo-placeholder img {
+                max-width: 100%;
+                height: 60px;
+            }
+            .main-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+
+            .input-row {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+
+            .input-row label {
+                width: 100px;
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .orange-input {
+                border: 1px solid var(--accent-orange);
+                flex-grow: 1;
+                height: 25px;
+                outline: none;
+                padding: 0 5px;
+            }
+
+            .section-title {
+                font-weight: bold;
+                font-size: 15px;
+                margin: 15px 0 10px 0;
+                color: #000;
+            }
+
+            .section-title span {
+                color: var(--accent-orange);
+                margin-right: 5px;
+            }
+
+            .checkbox-group {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 5px;
+                margin-bottom: 15px;
+            }
+
+            label.checkbox-label {
+                display: flex;
+                align-items: center;
+                font-size: 13px;
+                cursor: pointer;
+                font-weight: normal;
+            }
+
+            input[type="checkbox"] {
+                appearance: none;
+                width: 18px;
+                height: 18px;
+                border: 1px solid var(--primary-blue);
+                margin-right: 8px;
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            input[type="checkbox"]:checked::after {
+                content: "✔";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: var(--accent-orange);
+                font-size: 14px;
+            }
+
+            /* المربع الكبير للرسم */
+            .drawing-box {
+                width: 100%;
+                height: 150px;
+                border: 1px solid var(--primary-blue);
+                margin-bottom: 15px;
+            }
+
+            /* تنسيق قسم الألوان (داخل وخارج) */
+            .renk-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                font-size: 12px;
+            }
+
+            .renk-title {
+                font-weight: bold;
+                margin-bottom: 5px;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .full-width-box {
+                width: 100%;
+                border: 1px solid var(--accent-orange);
+                height: 80px;
+                margin-top: 20px;
+                padding: 10px;
+                resize: none;
+            }
+
+            footer {
+                margin-top: 30px;
+                text-align: center;
+                font-size: 12px;
+                color: var(--primary-blue);
+                font-weight: bold;
+                line-height: 1.5;
+            }
+
+            .orange-text {
+                color: var(--accent-orange);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <div class="header-titles">
+                    <h1>PVC</h1>
+                    <h2>Fiyat teklifi talebi</h2>
+                </div>
+                <div class="logo-placeholder">
+                    <!-- استبدل logo.png بشعارك -->
+                    <img
+                        src="logo.png"
+                        alt="AZ Aluminium"
+                        onerror="this.style.display = 'none'"
+                    />
+                </div>
+            </header>
+
+            <div class="main-grid">
+                <!-- العمود الأول والثاني متماثلان -->
+                <div class="column">
+                    <div class="input-row">
+                        <label>Poz :</label
+                        ><input type="text" class="orange-input" />
+                    </div>
+                    <div class="input-row">
+                        <label
+                            ><span class="orange-text">1.</span>Genişlik:</label
+                        ><input type="text" class="orange-input" />
+                    </div>
+                    <div class="input-row">
+                        <label
+                            ><span class="orange-text">2.</span
+                            >Yükseklik:</label
+                        ><input type="text" class="orange-input" />
+                    </div>
+                    <div class="input-row">
+                        <label><span class="orange-text">3.</span>Adet :</label
+                        ><input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="section-title"><span>4.</span>Seri:</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> 70lik seri</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Sürme seri zenia</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> elegance</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Klasik sürme</label
+                        >
+                    </div>
+
+                    <div class="drawing-box"></div>
+
+                    <div class="section-title"><span>5.</span>Bakış:</div>
+                    <label class="checkbox-label"
+                        ><input type="checkbox" checked /> içten</label
+                    >
+
+                    <div class="section-title">
+                        <span>6.</span>Açılma Şekli:
+                    </div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> içe açılım</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> dışa açılım</label
+                        >
+                    </div>
+
+                    <div class="section-title"><span>7.</span>Renk:</div>
+                    <div class="renk-grid">
+                        <div>
+                            <div class="renk-title">iç:</div>
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Beyaz</label
+                            >
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Antrasit
+                                RAL7016</label
+                            >
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Altınmeşe</label
+                            >
+                        </div>
+                        <div>
+                            <div class="renk-title">dış:</div>
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Beyaz</label
+                            >
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Antrasit
+                                RAL7016</label
+                            >
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Altınmeşe</label
+                            >
+                        </div>
+                    </div>
+
+                    <div class="section-title"><span>8.</span>Cam katmanı:</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> İkili</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Üçlü</label
+                        >
+                    </div>
+
+                    <div class="section-title"><span>9.</span>Cam türü:</div>
+                    <label class="checkbox-label"
+                        ><input type="checkbox" /> Klasik Argonlu ısı cam</label
+                    >
+                    <label class="checkbox-label" style="margin-top: 5px"
+                        ><input type="checkbox" /> Temperli Argonlu ısı
+                        cam</label
+                    >
+                </div>
+
+                <!-- العمود الثاني (تكرار لنفس البيانات) -->
+                <div class="column">
+                    <div class="input-row">
+                        <label>Poz :</label
+                        ><input type="text" class="orange-input" />
+                    </div>
+                    <div class="input-row">
+                        <label
+                            ><span class="orange-text">1.</span>Genişlik:</label
+                        ><input type="text" class="orange-input" />
+                    </div>
+                    <div class="input-row">
+                        <label
+                            ><span class="orange-text">2.</span
+                            >Yükseklik:</label
+                        ><input type="text" class="orange-input" />
+                    </div>
+                    <div class="input-row">
+                        <label><span class="orange-text">3.</span>Adet :</label
+                        ><input type="text" class="orange-input" />
+                    </div>
+
+                    <div class="section-title"><span>4.</span>Seri:</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> 70lik seri</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Sürme seri zenia</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> elegance</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Klasik sürme</label
+                        >
+                    </div>
+
+                    <div class="drawing-box"></div>
+
+                    <div class="section-title"><span>5.</span>Bakış:</div>
+                    <label class="checkbox-label"
+                        ><input type="checkbox" checked /> içten</label
+                    >
+
+                    <div class="section-title">
+                        <span>6.</span>Açılma Şekli:
+                    </div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> içe açılım</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> dışa açılım</label
+                        >
+                    </div>
+
+                    <div class="section-title"><span>7.</span>Renk:</div>
+                    <div class="renk-grid">
+                        <div>
+                            <div class="renk-title">iç:</div>
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Beyaz</label
+                            >
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Antrasit
+                                RAL7016</label
+                            >
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Altınmeşe</label
+                            >
+                        </div>
+                        <div>
+                            <div class="renk-title">dış:</div>
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Beyaz</label
+                            >
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Antrasit
+                                RAL7016</label
+                            >
+                            <label class="checkbox-label"
+                                ><input type="checkbox" /> Altınmeşe</label
+                            >
+                        </div>
+                    </div>
+
+                    <div class="section-title"><span>8.</span>Cam katmanı:</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> İkili</label
+                        >
+                        <label class="checkbox-label"
+                            ><input type="checkbox" /> Üçlü</label
+                        >
+                    </div>
+
+                    <div class="section-title"><span>9.</span>Cam türü:</div>
+                    <label class="checkbox-label"
+                        ><input type="checkbox" /> Klasik Argonlu ısı cam</label
+                    >
+                    <label class="checkbox-label" style="margin-top: 5px"
+                        ><input type="checkbox" /> Temperli Argonlu ısı
+                        cam</label
+                    >
+                </div>
+            </div>
+
+            <textarea
+                class="full-width-box"
+                placeholder="Notlar / Ekstra istekler..."
+            ></textarea>
+
+            <footer>
+                WEB: AZALUMINIUM.COM || MAIL: INFO@AZALUMINIUM.COM || WHATSAPP:
+                +31642035804<br />
+                BTW: NL005077604B83 || KVK: 94342814 || IBAN: NL52 INGB 58 3142
+                0107<br />
+                <span class="orange-text"
+                    >Lupinestraat 3 9, 6841GB Arnhem, Nederland</span
+                >
+            </footer>
+        </div>
+    </body>
+</html>

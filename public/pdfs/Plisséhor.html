@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Plissé hor Bestelformulier</title>
+        <style>
+            :root {
+                --primary-blue: #1a3b5d;
+                --accent-orange: #d18e4a;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                color: #333;
+                margin: 0;
+                padding: 20px;
+                background-color: #f0f0f0;
+            }
+
+            .container {
+                background-color: white;
+                width: 1000px;
+                margin: 0 auto;
+                padding: 40px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 30px;
+            }
+
+            header h1 {
+                color: var(--primary-blue);
+                font-size: 42px;
+                margin: 0;
+                text-transform: none;
+            }
+
+            .logo-placeholder {
+                width: 150px;
+                text-align: right;
+            }
+
+            .logo-placeholder img {
+                max-width: 100%;
+            }
+
+            .columns-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 40px;
+            }
+
+            .section-title {
+                font-weight: bold;
+                font-size: 14px;
+                margin-bottom: 10px;
+                color: #000;
+            }
+
+            .section-title span {
+                color: var(--accent-orange);
+                margin-right: 5px;
+            }
+
+            .input-group {
+                margin-bottom: 20px;
+            }
+
+            .dim-label {
+                font-size: 12px;
+                margin-bottom: 4px;
+                display: block;
+            }
+
+            .dim-input {
+                border: 1px solid var(--accent-orange);
+                width: 180px;
+                height: 25px;
+                margin-bottom: 10px;
+                outline: none;
+            }
+
+            label {
+                display: flex;
+                align-items: center;
+                margin-bottom: 8px;
+                font-size: 15px;
+                cursor: pointer;
+            }
+
+            input[type="checkbox"] {
+                appearance: none;
+                -webkit-appearance: none;
+                width: 22px;
+                height: 22px;
+                border: 1px solid var(--accent-orange);
+                margin-right: 12px;
+                display: inline-block;
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            input[type="checkbox"]:checked::after {
+                content: "✔";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: var(--accent-orange);
+                font-size: 16px;
+            }
+
+            .color-box {
+                width: 16px;
+                height: 16px;
+                display: inline-block;
+                margin-right: 8px;
+                border: 1px solid #333;
+            }
+
+            .anthracite {
+                background-color: #37393c;
+            }
+            .creme {
+                background-color: #f1ede1;
+            }
+            .black {
+                background-color: #000;
+            }
+
+            .arrow {
+                font-size: 18px;
+                margin-right: 8px;
+                font-weight: bold;
+            }
+
+            .extras-section {
+                margin-top: 30px;
+                border-top: 1px solid #eee;
+                padding-top: 20px;
+            }
+
+            .extras-box {
+                border: 1px solid #ccc;
+                height: 80px;
+                margin-top: 10px;
+            }
+
+            footer {
+                margin-top: 40px;
+                text-align: center;
+                font-size: 13px;
+                color: var(--primary-blue);
+                font-weight: bold;
+                line-height: 1.6;
+            }
+
+            .orange-text {
+                color: var(--accent-orange);
+            }
+
+            .sub-text {
+                font-size: 12px;
+                color: #666;
+                margin-left: auto;
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Plissé hor</h1>
+                <div class="logo-placeholder">
+                    <img src="logo.png" alt="AZ Aluminium" />
+                </div>
+            </header>
+
+            <div class="columns-grid">
+                <!-- Column 1 -->
+                <div class="column">
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>1.</span>Afmetingen:
+                        </div>
+                        <span class="dim-label">Breedte:</span>
+                        <input type="text" class="dim-input" />
+                        <span class="dim-label">Lengte:</span>
+                        <input type="text" class="dim-input" />
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>2.</span>Kwaliteit:
+                        </div>
+                        <label><input type="checkbox" /> Standaard</label>
+                        <label><input type="checkbox" /> Kedi</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title"><span>3.</span>Type:</div>
+                        <label><input type="checkbox" /> Enkel</label>
+                        <label><input type="checkbox" /> Dubbel</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>4.</span>Openingsrichtin:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&rarr;</span> Horizontaal</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&darr;</span> Verticaal</label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>5.</span>Kleur van het Profiel
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box anthracite"></span> Antraciet
+                            <span class="sub-text">RAL 7016</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box creme"></span> Creme
+                            <span class="sub-text">RAL 9001</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black"></span> Zwart
+                            <span class="sub-text">RAL 9005</span></label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>6.</span>Drempeltype:
+                        </div>
+                        <label><input type="checkbox" /> Met drempel</label>
+                        <label><input type="checkbox" /> Zonder drempel</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>7.</span>Kleur van de Drempel:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box creme"></span> Creme
+                            <span class="sub-text">RAL 9001</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black"></span> Zwart
+                            <span class="sub-text">RAL 9005</span></label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>8.</span>Profiel breedte:
+                        </div>
+                        <label><input type="checkbox" /> Normaal</label>
+                        <label><input type="checkbox" /> Smal</label>
+                    </div>
+                </div>
+
+                <!-- Column 2 (Copy of Column 1) -->
+                <div class="column">
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>1.</span>Afmetingen:
+                        </div>
+                        <span class="dim-label">Breedte:</span>
+                        <input type="text" class="dim-input" />
+                        <span class="dim-label">Lengte:</span>
+                        <input type="text" class="dim-input" />
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>2.</span>Kwaliteit:
+                        </div>
+                        <label><input type="checkbox" /> Standaard</label>
+                        <label><input type="checkbox" /> Kedi</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title"><span>3.</span>Type:</div>
+                        <label><input type="checkbox" /> Enkel</label>
+                        <label><input type="checkbox" /> Dubbel</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>4.</span>Openingsrichtin:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&rarr;</span> Horizontaal</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&darr;</span> Verticaal</label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>5.</span>Kleur van het Profiel
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box anthracite"></span> Antraciet
+                            <span class="sub-text">RAL 7016</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box creme"></span> Creme
+                            <span class="sub-text">RAL 9001</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black"></span> Zwart
+                            <span class="sub-text">RAL 9005</span></label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>6.</span>Drempeltype:
+                        </div>
+                        <label><input type="checkbox" /> Met drempel</label>
+                        <label><input type="checkbox" /> Zonder drempel</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>7.</span>Kleur van de Drempel:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box creme"></span> Creme
+                            <span class="sub-text">RAL 9001</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black"></span> Zwart
+                            <span class="sub-text">RAL 9005</span></label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>8.</span>Profiel breedte:
+                        </div>
+                        <label><input type="checkbox" /> Normaal</label>
+                        <label><input type="checkbox" /> Smal</label>
+                    </div>
+                </div>
+
+                <!-- Column 3 (Copy of Column 1) -->
+                <div class="column">
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>1.</span>Afmetingen:
+                        </div>
+                        <span class="dim-label">Breedte:</span>
+                        <input type="text" class="dim-input" />
+                        <span class="dim-label">Lengte:</span>
+                        <input type="text" class="dim-input" />
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>2.</span>Kwaliteit:
+                        </div>
+                        <label><input type="checkbox" /> Standaard</label>
+                        <label><input type="checkbox" /> Kedi</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title"><span>3.</span>Type:</div>
+                        <label><input type="checkbox" /> Enkel</label>
+                        <label><input type="checkbox" /> Dubbel</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>4.</span>Openingsrichtin:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&rarr;</span> Horizontaal</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="arrow">&darr;</span> Verticaal</label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>5.</span>Kleur van het Profiel
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box anthracite"></span> Antraciet
+                            <span class="sub-text">RAL 7016</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box creme"></span> Creme
+                            <span class="sub-text">RAL 9001</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black"></span> Zwart
+                            <span class="sub-text">RAL 9005</span></label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>6.</span>Drempeltype:
+                        </div>
+                        <label><input type="checkbox" /> Met drempel</label>
+                        <label><input type="checkbox" /> Zonder drempel</label>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>7.</span>Kleur van de Drempel:
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box creme"></span> Creme
+                            <span class="sub-text">RAL 9001</span></label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span class="color-box black"></span> Zwart
+                            <span class="sub-text">RAL 9005</span></label
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <div class="section-title">
+                            <span>8.</span>Profiel breedte:
+                        </div>
+                        <label><input type="checkbox" /> Normaal</label>
+                        <label><input type="checkbox" /> Smal</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="extras-section">
+                <div class="section-title"><span>9.</span>Extra's:</div>
+                <div class="extras-box"></div>
+            </div>
+
+            <footer>
+                WEB: AZALUMINIUM.COM || MAIL: INFO@AZALUMINIUM.COM || WHATSAPP:
+                +31642035804<br />
+                BTW: NL005077604B83 || KVK: 94342814 || IBAN: NL52 INGB 58 3142
+                0107<br />
+                <span class="orange-text"
+                    >Lupinestraat 3 9, 6841GB Arnhem, Nederland</span
+                >
+            </footer>
+        </div>
+    </body>
+</html>

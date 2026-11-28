@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Front Sliding Glass -->
+  <path d="M93 102 L307 102 L307 240 L93 240 Z" fill="rgba(180,210,240,0.12)" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Left sliding panel -->
+  <path d="M93 102 L200 102 L200 240 L93 240 Z" fill="rgba(200,225,250,0.1)" stroke="rgba(148,163,184,0.4)" stroke-width="0.5"/>
+  <!-- Right sliding panel -->
+  <path d="M200 102 L307 102 L307 240 L200 240 Z" fill="rgba(180,210,240,0.06)" stroke="rgba(148,163,184,0.4)" stroke-width="0.5"/>
+  <!-- Rail -->
+  <line x1="200" y1="100" x2="200" y2="242" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="200" y1="100" x2="200" y2="102" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="200" y1="238" x2="200" y2="242" stroke="#94a3b8" stroke-width="3"/>
+</svg>

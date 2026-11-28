@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Sky / Background -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d1d5db"/>
+      <stop offset="100%" stop-color="#9ca3af"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  
+  <!-- Ground -->
+  <rect x="0" y="240" width="400" height="60" fill="url(#ground)"/>
+  <line x1="0" y1="240" x2="400" y2="240" stroke="#b0b0b0" stroke-width="1"/>
+  
+  <!-- Floor slab -->
+  <path d="M40 240 L360 240 L340 260 L60 260 Z" fill="#e5e7eb" stroke="#d1d5db" stroke-width="1"/>
+  
+  <!-- Back posts -->
+  <rect x="55" y="80" width="8" height="160" rx="2" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>
+  <rect x="337" y="80" width="8" height="160" rx="2" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>
+  
+  <!-- Front posts -->
+  <rect x="85" y="100" width="8" height="140" rx="2" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>
+  <rect x="307" y="100" width="8" height="140" rx="2" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>
+  
+  <!-- Back beam (top) -->
+  <path d="M55 82 L345 82" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- Front beam (top) -->
+  <path d="M85 102 L315 102" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- Left connector beam -->
+  <path d="M59 82 L89 102" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Right connector beam -->
+  <path d="M341 82 L311 102" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Roof frame outline (empty - to be filled by roof overlay) -->
+  <path d="M50 82 L200 55 L350 82" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,4" fill="none"/>
+  <path d="M80 102 L200 75 L320 102" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,4" fill="none"/>
+  
+  <!-- Label -->
+</svg>

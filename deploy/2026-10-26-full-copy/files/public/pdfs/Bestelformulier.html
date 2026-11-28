@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Overkapping Bestelformulier</title>
+        <style>
+            :root {
+                --primary: #1a3b5d;
+                --accent: #d18e4a;
+                --bg-blue: #cfe2f3;
+                --bg-gray: #e6e7e8;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                color: var(--primary);
+                margin: 0;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+
+            .container {
+                background-color: white;
+                width: 950px;
+                margin: 0 auto;
+                padding: 30px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                border-bottom: 2px solid var(--primary);
+                padding-bottom: 10px;
+                margin-bottom: 20px;
+            }
+
+            header h1 {
+                margin: 0;
+                font-size: 28px;
+                text-transform: uppercase;
+            }
+            header h2 {
+                margin: 0;
+                font-size: 22px;
+                font-weight: normal;
+            }
+
+            .date-input {
+                border: 1px solid var(--accent);
+                width: 150px;
+                height: 20px;
+                outline: none;
+            }
+
+            .logo-placeholder {
+                width: 120px;
+                height: 60px;
+            }
+
+            .customer-info h3 {
+                margin-bottom: 10px;
+            }
+            .info-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+
+            .field {
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+            }
+            .field input {
+                border: none;
+                border-bottom: 1px dashed var(--accent);
+                flex-grow: 1;
+                margin-left: 10px;
+                outline: none;
+            }
+
+            .main-config-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 20px;
+                margin-top: 20px;
+            }
+
+            .num {
+                color: var(--accent);
+                font-weight: bold;
+                font-size: 1.2em;
+                margin-right: 5px;
+            }
+
+            .item {
+                margin-bottom: 15px;
+                font-weight: bold;
+            }
+
+            .dashed-line {
+                border: none;
+                border-bottom: 1px dashed var(--accent);
+                width: 100%;
+                outline: none;
+            }
+
+            label {
+                display: flex;
+                align-items: center;
+                margin-bottom: 4px;
+                font-weight: normal;
+                font-size: 13px;
+                cursor: pointer;
+            }
+
+            input[type="checkbox"],
+            input[type="radio"] {
+                margin-right: 6px;
+            }
+
+            .indent-inline {
+                display: flex;
+                gap: 10px;
+                padding-left: 20px;
+                margin-bottom: 8px;
+            }
+
+            .box {
+                display: inline-block;
+                width: 14px;
+                height: 14px;
+                border: 1px solid #333;
+                margin-right: 5px;
+            }
+            .anthracite {
+                background-color: #37393c;
+            }
+            .creme {
+                background-color: #f1ede1;
+            }
+            .black {
+                background-color: #000;
+            }
+            .blue {
+                background-color: #0099ff;
+            }
+            .orange {
+                background-color: #ff9900;
+            }
+
+            .visuals-container {
+                display: flex;
+                justify-content: space-around;
+                align-items: flex-end;
+                margin: 30px 0;
+            }
+
+            .visual-item {
+                width: 30%;
+            }
+            .structure-svg {
+                width: 100%;
+                height: auto;
+            }
+
+            .brick-pattern {
+                fill: repeating-linear-gradient(
+                    0deg,
+                    #e28a56,
+                    #e28a56 5px,
+                    #f7c6ab 5px,
+                    #f7c6ab 6px
+                );
+                stroke: #fff;
+                stroke-width: 0.5;
+            }
+
+            .sides-grid {
+                display: grid;
+                grid-template-columns: 1fr 1.2fr 1fr;
+                gap: 15px;
+                margin-top: 30px;
+            }
+
+            .side-section {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+
+            .shape-box {
+                width: 100px;
+                flex-shrink: 0;
+            }
+            .blue-trap {
+                height: 50px;
+                background-color: var(--bg-blue);
+                clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+            }
+            .gray-rect {
+                height: 110px;
+                background-color: var(--bg-gray);
+            }
+
+            .v-field {
+                margin-top: 10px;
+                font-size: 12px;
+            }
+
+            footer {
+                margin-top: 40px;
+                text-align: center;
+                font-size: 11px;
+                border-top: 1px solid #eee;
+                padding-top: 15px;
+            }
+            footer p {
+                margin: 4px 0;
+                font-weight: bold;
+            }
+            .address {
+                color: var(--accent);
+            }
+
+            .extra-box {
+                border: 1px solid #ccc;
+                height: 80px;
+                margin-top: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <div class="header-left">
+                    <h1>Overkapping</h1>
+                    <h2>Bestelformulier</h2>
+                </div>
+                <div class="header-center">
+                    <label>Datum</label>
+                    <input type="text" class="date-input" />
+                </div>
+                <div class="header-right">
+                    <div class="logo-placeholder">
+                        <img
+                            src="logo.png"
+                            alt="Logo"
+                            style="max-width: 100%; max-height: 100%"
+                        />
+                    </div>
+                </div>
+            </header>
+
+            <section class="customer-info">
+                <h3>Klantgegevens:</h3>
+                <div class="info-grid">
+                    <div class="field">Naam: <input type="text" /></div>
+                    <div class="field">
+                        Telefoonnummer: <input type="text" />
+                    </div>
+                    <div class="field">E-mail: <input type="text" /></div>
+                    <div class="field">
+                        Adres & Postcode: <input type="text" />
+                    </div>
+                </div>
+            </section>
+
+            <div class="main-config-grid">
+                <div class="col">
+                    <div class="item">
+                        <span class="num">1.</span> Breedte:
+                        <input
+                            type="text"
+                            class="dashed-line"
+                            style="width: 100px"
+                        />
+                    </div>
+                    <div class="item">
+                        <span class="num">2.</span> Diepte:
+                        <input
+                            type="text"
+                            class="dashed-line"
+                            style="width: 100px"
+                        />
+                        <div style="padding-left: 20px; margin-top: 5px">
+                            <label
+                                ><input type="checkbox" /> Inclusief paal</label
+                            >
+                            <label><input type="checkbox" /> Standaard</label>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <span class="num">3.</span> Hoogte:
+                        <div class="v-field">
+                            Muurplaat
+                            <input
+                                type="text"
+                                class="dashed-line"
+                                style="width: 120px"
+                            />
+                        </div>
+                        <div class="v-field">
+                            Doorloophoogte
+                            <input
+                                type="text"
+                                class="dashed-line"
+                                style="width: 120px"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="item">
+                        <span class="num">4.</span> Dak:
+                        <label><input type="checkbox" /> Polycarbonaat</label>
+                        <div class="indent-inline">
+                            <label><input type="checkbox" /> Helder</label>
+                            <label><input type="checkbox" /> Opaal</label>
+                        </div>
+                        <label><input type="checkbox" /> Glas</label>
+                        <div class="indent-inline">
+                            <label><input type="checkbox" /> Helder</label>
+                            <label><input type="checkbox" /> Opaal</label>
+                            <label><input type="checkbox" /> Getint</label>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <span class="num">5.</span> Goot: Modern Strak
+                        <input type="checkbox" checked />
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="item">
+                        <span class="num">6.</span> Profiel Kleur
+                        <label
+                            ><input type="radio" name="c" />
+                            <span class="box anthracite"></span> Antraciet
+                            <small>RAL 7016</small></label
+                        >
+                        <label
+                            ><input type="radio" name="c" />
+                            <span class="box creme"></span> Creme
+                            <small>RAL 9001</small></label
+                        >
+                        <label
+                            ><input type="radio" name="c" />
+                            <span class="box black"></span> Zwart
+                            <small>RAL 9005</small></label
+                        >
+                    </div>
+                    <div class="item">
+                        <span class="num">7.</span> Leds Kleur:
+                        <div style="margin: 5px 0">1 2 3 4</div>
+                        <div
+                            style="display: flex; gap: 3px; margin-bottom: 5px"
+                        >
+                            <span
+                                style="
+                                    width: 15px;
+                                    height: 15px;
+                                    border: 1px solid var(--accent);
+                                "
+                            ></span>
+                            <span
+                                style="
+                                    width: 15px;
+                                    height: 15px;
+                                    border: 1px solid var(--accent);
+                                "
+                            ></span>
+                            <span
+                                style="
+                                    width: 15px;
+                                    height: 15px;
+                                    border: 1px solid var(--accent);
+                                "
+                            ></span>
+                            <span
+                                style="
+                                    width: 15px;
+                                    height: 15px;
+                                    border: 1px solid var(--accent);
+                                "
+                            ></span>
+                            <small style="margin-left: 5px">per ligger</small>
+                        </div>
+                        <label
+                            ><input type="checkbox" />
+                            <span class="box blue" style="border: none"></span>
+                            Koud</label
+                        >
+                        <label
+                            ><input type="checkbox" />
+                            <span
+                                class="box orange"
+                                style="border: none"
+                            ></span>
+                            Warm</label
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="visuals-container">
+                <div class="visual-item">
+                    <svg viewBox="0 0 200 120" class="structure-svg">
+                        <rect
+                            x="160"
+                            y="20"
+                            width="15"
+                            height="90"
+                            class="brick-pattern"
+                        />
+                        <line
+                            x1="40"
+                            y1="50"
+                            x2="40"
+                            y2="110"
+                            stroke="#333"
+                            stroke-width="4"
+                        />
+                        <line
+                            x1="35"
+                            y1="50"
+                            x2="165"
+                            y2="20"
+                            stroke="#333"
+                            stroke-width="6"
+                        />
+                        <line
+                            x1="30"
+                            y1="110"
+                            x2="180"
+                            y2="110"
+                            stroke="#333"
+                            stroke-width="2"
+                        />
+                    </svg>
+                </div>
+                <div class="visual-item">
+                    <svg viewBox="0 0 200 120" class="structure-svg">
+                        <path
+                            d="M30 40 L40 30 L160 30 L170 40 Z"
+                            fill="none"
+                            stroke="#333"
+                            stroke-width="3"
+                        />
+                        <line
+                            x1="35"
+                            y1="40"
+                            x2="165"
+                            y2="40"
+                            stroke="#333"
+                            stroke-width="5"
+                        />
+                        <line
+                            x1="40"
+                            y1="40"
+                            x2="40"
+                            y2="110"
+                            stroke="#333"
+                            stroke-width="4"
+                        />
+                        <line
+                            x1="160"
+                            y1="40"
+                            x2="160"
+                            y2="110"
+                            stroke="#333"
+                            stroke-width="4"
+                        />
+                        <line
+                            x1="20"
+                            y1="110"
+                            x2="180"
+                            y2="110"
+                            stroke="#333"
+                            stroke-width="2"
+                        />
+                    </svg>
+                </div>
+                <div class="visual-item">
+                    <svg viewBox="0 0 200 120" class="structure-svg">
+                        <rect
+                            x="25"
+                            y="20"
+                            width="15"
+                            height="90"
+                            class="brick-pattern"
+                        />
+                        <line
+                            x1="160"
+                            y1="50"
+                            x2="160"
+                            y2="110"
+                            stroke="#333"
+                            stroke-width="4"
+                        />
+                        <line
+                            x1="25"
+                            y1="20"
+                            x2="165"
+                            y2="50"
+                            stroke="#333"
+                            stroke-width="6"
+                        />
+                        <line
+                            x1="20"
+                            y1="110"
+                            x2="170"
+                            y2="110"
+                            stroke="#333"
+                            stroke-width="2"
+                        />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="sides-grid">
+                <div class="col">
+                    <div class="item"><span class="num">7.</span> Links:</div>
+                    <div class="side-section">
+                        <div class="shape-box blue-trap"></div>
+                        <div>
+                            <label
+                                ><input type="checkbox" /> Polycarbonaat</label
+                            >
+                            <div class="indent-inline">
+                                <label><input type="checkbox" /> Opaal</label>
+                                <label><input type="checkbox" /> Helder</label>
+                            </div>
+                            <label
+                                ><input type="checkbox" /> Sandwich
+                                panelen</label
+                            >
+                            <label><input type="checkbox" /> Glas</label>
+                        </div>
+                    </div>
+                    <div class="side-section">
+                        <div class="shape-box gray-rect"></div>
+                        <div>
+                            <label
+                                ><input type="checkbox" /> Sandwich
+                                panelen</label
+                            >
+                            <label
+                                ><input type="checkbox" /> Glazen
+                                schuifwanden</label
+                            >
+                            <div class="indent-inline">
+                                <label><input type="checkbox" /> Getint</label>
+                                <label><input type="checkbox" /> Helder</label>
+                            </div>
+                            <label><input type="checkbox" /> schuifpui</label>
+                            <div class="indent-inline">
+                                <label><input type="checkbox" /> Getint</label>
+                                <label><input type="checkbox" /> Helder</label>
+                            </div>
+                            <label
+                                ><input type="checkbox" /> Polycarbonaat</label
+                            >
+                            <div class="indent-inline">
+                                <label><input type="checkbox" /> Opaal</label>
+                                <label><input type="checkbox" /> Helder</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="item">
+                        <span class="num">8.</span> Voorkant:
+                    </div>
+                    <label><input type="checkbox" /> Glazen Schuifwanden</label>
+                    <div style="padding-left: 20px">
+                        <label><input type="checkbox" /> Helder</label>
+                        <label><input type="checkbox" /> Getint</label>
+                        <div class="v-field">
+                            Hoog: <input type="text" class="dashed-line" />
+                        </div>
+                    </div>
+                    <div
+                        style="
+                            margin: 20px 0;
+                            border-bottom: 1px dashed var(--accent);
+                        "
+                    ></div>
+                    <label><input type="checkbox" /> schuifpui:</label>
+                    <div style="padding-left: 20px">
+                        <label><input type="checkbox" /> Glas 4.4.2</label>
+                        <label
+                            ><input type="checkbox" /> Doubleglas 4.15.5</label
+                        >
+                        <label><input type="checkbox" /> Zonder glas</label>
+                        <div class="v-field">
+                            Hoog: <input type="text" class="dashed-line" />
+                        </div>
+                    </div>
+                    <div
+                        style="
+                            margin: 20px 0;
+                            border-bottom: 1px dashed var(--accent);
+                        "
+                    ></div>
+                </div>
+
+                <div class="col">
+                    <div class="item"><span class="num">9.</span> Rechts:</div>
+                    <div class="side-section">
+                        <div
+                            class="shape-box blue-trap"
+                            style="
+                                clip-path: polygon(
+                                    0 0,
+                                    100% 20%,
+                                    100% 100%,
+                                    0 100%
+                                );
+                            "
+                        ></div>
+                        <div>
+                            <label
+                                ><input type="checkbox" /> Polycarbonaat</label
+                            >
+                            <div class="indent-inline">
+                                <label><input type="checkbox" /> Opaal</label>
+                                <label><input type="checkbox" /> Helder</label>
+                            </div>
+                            <label
+                                ><input type="checkbox" /> Sandwich
+                                panelen</label
+                            >
+                            <label><input type="checkbox" /> Glas</label>
+                        </div>
+                    </div>
+                    <div class="side-section">
+                        <div class="shape-box gray-rect"></div>
+                        <div>
+                            <label
+                                ><input type="checkbox" /> Sandwich
+                                panelen</label
+                            >
+                            <label
+                                ><input type="checkbox" /> Glazen
+                                schuifwanden</label
+                            >
+                            <div class="indent-inline">
+                                <label><input type="checkbox" /> Getint</label>
+                                <label><input type="checkbox" /> Helder</label>
+                            </div>
+                            <label><input type="checkbox" /> schuifpui</label>
+                            <div class="indent-inline">
+                                <label><input type="checkbox" /> Getint</label>
+                                <label><input type="checkbox" /> Helder</label>
+                            </div>
+                            <label
+                                ><input type="checkbox" /> Polycarbonaat</label
+                            >
+                            <div class="indent-inline">
+                                <label><input type="checkbox" /> Opaal</label>
+                                <label><input type="checkbox" /> Helder</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="extras">
+                <span class="num">10.</span> Extra's:
+                <div class="extra-box"></div>
+            </section>
+
+            <footer>
+                <p>
+                    WEB: AZALUMINIUM.COM || MAIL: INFO@AZALUMINIUM.COM ||
+                    WHATSAPP: +31642035804
+                </p>
+                <p>
+                    BTW: NL005077604B83 || KVK: 94342814 || IBAN: NL52 INGB 58
+                    3142 0107
+                </p>
+                <p class="address">
+                    Lupinestraat 3 9, 6841GB Arnhem, Nederland
+                </p>
+            </footer>
+        </div>
+    </body>
+</html>
